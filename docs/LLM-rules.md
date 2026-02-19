@@ -24,9 +24,16 @@
 
 ## 每個 task 交付格式
 
-- 用於 git commit 的摘要，包括：
-  - 一句話變更摘要
-  - 條列式變更摘要（8 點以內）
+- git commit message，格式如下：
+  ```
+  [{{LLM}}][Task {{TODO ID}}/Bugfix] {{Summary}}
+
+  {{Bullet-point summary}}
+  ```
+  - `{{LLM}}`: LLM 服務名稱，例如 `Claude`
+  - `{{TODO ID}}`: `TODO.md` 內對應的 Task ID
+  - `{{Summary}}`: 一句話總結
+  - `{{Bullet-point summary}}`: 條列式總結，不要超過 8 點
 - 新增/修改檔案列表
 - 怎麼驗收（要跑哪些指令；新增了哪些測試）
 - 若新增計算：列出假設與誤差門檻（greeks/IV）
