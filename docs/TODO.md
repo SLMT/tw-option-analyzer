@@ -2,7 +2,7 @@
 
 ## 0. Repo 初始化與品質護欄
 
-- [ ] 0.1 初始化專案骨架（React + TypeScript + Vite）
+- [x] 0.1 初始化專案骨架（React + TypeScript + Vite）
   - 交付：可 `npm run dev`、基本頁面可看到 app shell
   - 驗收：build 成功
 
