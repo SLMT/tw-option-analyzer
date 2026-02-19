@@ -10,7 +10,7 @@
   - 交付：lint 指令、基礎規則、必要 ignore
   - 驗收：lint 通過
 
-- [ ] 0.3 加入測試框架（Vitest + Testing Library）與基本測試範例
+- [x] 0.3 加入測試框架（Vitest + Testing Library）與基本測試範例
   - 交付：`npm test` 可跑；1 個示範測試
   - 驗收：test 通過
 
