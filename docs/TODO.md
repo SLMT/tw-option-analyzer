@@ -6,7 +6,7 @@
   - 交付：可 `npm run dev`、基本頁面可看到 app shell
   - 驗收：build 成功
 
-- [ ] 0.2 加入 ESLint + TS naming convention（最小可用規則）
+- [x] 0.2 加入 ESLint + TS naming convention（最小可用規則）
   - 交付：lint 指令、基礎規則、必要 ignore
   - 驗收：lint 通過
 
