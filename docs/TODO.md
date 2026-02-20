@@ -22,7 +22,7 @@
   - 交付：ThemeProvider、基本 typography/spacing
   - 驗收：build 通過
 
-- [ ] 0.6 新增 README 簡介專案
+- [x] 0.6 新增 README 簡介專案
   - 交付：`README.md`（專案簡介、Tech Stack、執行指令）
   - 驗收：README 存在且內容正確
 
