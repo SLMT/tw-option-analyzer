@@ -26,7 +26,7 @@
   - 交付：`README.md`（專案簡介、Tech Stack、執行指令）
   - 驗收：README 存在且內容正確
 
-- [ ] 0.7 建立 Pre-Commit Gate 腳本（package.json scripts + 一鍵跑完）
+- [x] 0.7 建立 Pre-Commit Gate 腳本（package.json scripts + 一鍵跑完）
   - 交付：`npm run gate`（或等效）依序跑 lint/typecheck/test/build
   - 驗收：`npm run gate` 通過
 
