@@ -18,7 +18,7 @@
   - 交付：`npm run typecheck`
   - 驗收：typecheck 通過
 
-- [ ] 0.5 加入 MUI 與基礎 Theme（light mode 即可）
+- [x] 0.5 加入 MUI 與基礎 Theme（light mode 即可）
   - 交付：ThemeProvider、基本 typography/spacing
   - 驗收：build 通過
 
