@@ -14,7 +14,7 @@
   - 交付：`npm test` 可跑；1 個示範測試
   - 驗收：test 通過
 
-- [ ] 0.4 加入 typecheck 指令（tsc --noEmit）
+- [x] 0.4 加入 typecheck 指令（tsc --noEmit）
   - 交付：`npm run typecheck`
   - 驗收：typecheck 通過
 
