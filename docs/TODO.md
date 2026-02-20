@@ -32,7 +32,7 @@
 
 ## 1. 共用型別、數值與錯誤處理基礎
 
-- [ ] 1.1 引入 decimal.js 與統一 rounding helper
+- [x] 1.1 引入 decimal.js 與統一 rounding helper
   - 交付：`src/lib/decimal/`（或 `src/utils/decimal.ts`）提供：
     - `toDecimal(x)`、`round2(d)`、`fmt2(d)`（顯示用）
   - 測試：rounding 行為（ROUND_HALF_UP）與基本轉型
