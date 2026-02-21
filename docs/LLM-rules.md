@@ -23,9 +23,11 @@
 - 新增計算邏輯必須新增 unit test。
 - 策略必須包含至少一個到期 payoff golden case。
 
-## 每個 task 交付格式
+## Git 提交規則
 
-- git commit message，格式如下：
+- **禁止自行執行 git commit。** 所有變更由使用者審查後手動提交。
+- Task 完成後，將 commit message 寫入專案根目錄的 `.commit_msg` 檔案（已加入 `.gitignore`，不納入版控）。
+- Commit message 格式如下：
   ```
   [{{LLM}}][Task {{TODO ID}}/Bugfix] {{Summary}}
 
@@ -35,6 +37,10 @@
   - `{{TODO ID}}`: `TODO.md` 內對應的 Task ID
   - `{{Summary}}`: 一句話總結
   - `{{Bullet-point summary}}`: 條列式總結，不要超過 8 點
+
+## 每個 task 交付格式
+
+- Commit message（寫入 `.commit_msg`）
 - 新增/修改檔案列表
 - 怎麼驗收（要跑哪些指令；新增了哪些測試）
 - 若新增計算：列出假設與誤差門檻（greeks/IV）
