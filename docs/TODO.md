@@ -44,7 +44,7 @@
     - ResultMetrics（capital/maxProfit/maxLoss/breakeven/greeks...）
   - 測試：型別不需測，但要被策略引用不痛苦
 
-- [ ] 1.3 定義統一的 error model（可用 discriminated union）
+- [x] 1.3 定義統一的 error model（可用 discriminated union）
   - 交付：`EngineError`（如 `IMPLIED_VOL_NOT_FOUND`、`INVALID_INPUT`）
   - 測試：至少 1 個單元測試驗證錯誤建構
 
