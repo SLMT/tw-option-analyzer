@@ -12,3 +12,4 @@ dist
 # Claude
 CLAUDE.md
 .claude
+.commit_msg

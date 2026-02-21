@@ -37,7 +37,7 @@
     - `toDecimal(x)`、`round2(d)`、`fmt2(d)`（顯示用）
   - 測試：rounding 行為（ROUND_HALF_UP）與基本轉型
 
-- [ ] 1.2 定義 options-engine 核心 types
+- [x] 1.2 定義 options-engine 核心 types
   - 交付：`src/lib/options-engine/types/`
     - OptionType (CALL/PUT)、PositionSide (LONG/SHORT)
     - MarketInputs（F、daysToExpiry、premium、strike、fee、contracts... 的雛形）
