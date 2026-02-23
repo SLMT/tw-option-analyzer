@@ -57,7 +57,7 @@
     - `priceBlack76({F, K, T, sigma, type, r=0}) -> Decimal`
   - 測試：至少 3 組已知輸入（可用第三方計算器對照數值）允許極小誤差
 
-- [ ] 2.2 implied volatility solver（以市場 premium 反推 sigma）
+- [x] 2.2 implied volatility solver（以市場 premium 反推 sigma）
   - 交付：`src/lib/options-engine/pricing/impliedVol.ts`
     - `impliedVolBlack76({F,K,T,type,premium}) -> {ok: true, sigma} | {ok:false, error}`
     - 迭代法：bisection/NR 擇一；要有收斂上限與失敗回傳
