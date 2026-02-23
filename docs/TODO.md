@@ -63,7 +63,7 @@
     - 迭代法：bisection/NR 擇一；要有收斂上限與失敗回傳
   - 測試：用 2.1 的 price 生成 premium，再反推 sigma 應回到原 sigma（容許誤差）
 
-- [ ] 2.3 greeks（先做單一 option 的 Delta/Gamma/Vega/Theta）
+- [x] 2.3 greeks（先做單一 option 的 Delta/Gamma/Vega/Theta）
   - 交付：`src/lib/options-engine/greeks/black76.ts`
     - `greeksBlack76(...) -> {delta,gamma,vega,theta}`
   - 測試：對照第三方計算器：
