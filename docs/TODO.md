@@ -52,7 +52,7 @@
 
 > 先做「單一 option」的 pricing / IV / greeks，後面策略只是組合。
 
-- [ ] 2.1 Black-76 pricing：call/put price（Decimal 全程）
+- [x] 2.1 Black-76 pricing：call/put price（Decimal 全程）
   - 交付：`src/lib/options-engine/pricing/black76.ts`
     - `priceBlack76({F, K, T, sigma, type, r=0}) -> Decimal`
   - 測試：至少 3 組已知輸入（可用第三方計算器對照數值）允許極小誤差
