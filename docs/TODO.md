@@ -93,7 +93,7 @@
 
 ## 4. UI 基礎：App Shell、路由、共用元件、狀態保存
 
-- [ ] 4.1 App Shell：Top bar + strategy 選單（placeholder）
+- [x] 4.1 App Shell：Top bar + strategy 選單（placeholder）
   - 交付：`src/app/` 基本 layout；選單列出策略（Long Call/Put/Covered Call/Bull Spreads/Calendar）
   - 驗收：無 console error；build 通過
 

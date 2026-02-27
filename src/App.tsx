@@ -1,9 +1,7 @@
+import AppShell from './app/AppShell'
+
 function App() {
-  return (
-    <div>
-      <h1>台灣選擇權分析器</h1>
-    </div>
-  )
+  return <AppShell />
 }
 
 export default App
