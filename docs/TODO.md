@@ -77,7 +77,7 @@
 
 ## 3. 策略純計算（無 React）：先從 Long Call / Long Put
 
-- [ ] 3.1 payoff 模組：到期 payoff（單一 option）
+- [x] 3.1 payoff 模組：到期 payoff（單一 option）
   - 交付：`src/lib/options-engine/payoff/optionPayoff.ts`
   - 測試：手算 golden case（ITM/ATM/OTM）
 
