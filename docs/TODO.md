@@ -116,7 +116,7 @@
 
 ## 5. P&L 圖表元件（互動需求）
 
-- [ ] 5.1 選定圖表庫並建立 Line chart 元件（先能畫兩條線）
+- [x] 5.1 選定圖表庫並建立 Line chart 元件（先能畫兩條線）
   - 交付：`src/components/PnlChart.tsx`
     - 能畫 current/expiry 兩條線
   - 測試：可省略 UI 單測，但要型別正確且不噴 error
