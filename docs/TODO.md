@@ -97,7 +97,7 @@
   - 交付：`src/app/` 基本 layout；選單列出策略（Long Call/Put/Covered Call/Bull Spreads/Calendar）
   - 驗收：無 console error；build 通過
 
-- [ ] 4.2 Router：策略頁面 routing（每策略先放 placeholder page）
+- [x] 4.2 Router：策略頁面 routing（每策略先放 placeholder page）
   - 交付：`src/features/<strategy>/routes.tsx`（或 page.tsx）＋ app route wiring
   - 驗收：能切換頁面
 

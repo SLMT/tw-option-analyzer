@@ -1,25 +1,16 @@
-import type { ReactNode } from 'react'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Tab from '@mui/material/Tab'
 import Tabs from '@mui/material/Tabs'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { STRATEGIES } from '../config/strategies'
 
-const STRATEGIES = [
-  'Long Call',
-  'Long Put',
-  'Covered Call',
-  'Bull Call Spread',
-  'Bull Put Spread',
-  'Call Calendar Spread',
-]
+export default function AppShell() {
+  const { pathname } = useLocation()
+  const tabValue = STRATEGIES.some(s => s.path === pathname) ? pathname : false
 
-interface AppShellProps {
-  children?: ReactNode
-}
-
-export default function AppShell({ children }: AppShellProps) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <AppBar position="static">
@@ -29,19 +20,25 @@ export default function AppShell({ children }: AppShellProps) {
           </Typography>
         </Toolbar>
         <Tabs
-          value={false}
+          value={tabValue}
           variant="scrollable"
           scrollButtons="auto"
           textColor="inherit"
           indicatorColor="secondary"
         >
-          {STRATEGIES.map(label => (
-            <Tab key={label} label={label} />
+          {STRATEGIES.map(s => (
+            <Tab
+              key={s.path}
+              label={s.label}
+              value={s.path}
+              component={Link}
+              to={s.path}
+            />
           ))}
         </Tabs>
       </AppBar>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
-        {children}
+        <Outlet />
       </Box>
     </Box>
   )
