@@ -18,10 +18,16 @@ interface PnlChartProps {
   curves: PnlCurves
   /** Height of the chart in px (default: 340) */
   height?: number
+  /** Current futures price — drawn as a vertical reference line */
+  currentF?: number
+  /** Breakeven point(s) — each drawn as a vertical reference line */
+  breakevens?: number[]
 }
 
 const COLOR_CURRENT = '#2196f3'
 const COLOR_EXPIRY = '#ff5722'
+const COLOR_CURRENT_F = '#4caf50'
+const COLOR_BREAKEVEN = '#ffc107'
 
 const LABEL: Record<string, string> = { current: '目前', expiry: '到期' }
 
@@ -60,12 +66,21 @@ function ChartTooltip({ active, payload, label }: CustomTooltipProps) {
   )
 }
 
-export default function PnlChart({ curves, height = 340 }: PnlChartProps) {
+export default function PnlChart({ curves, height = 340, currentF, breakevens }: PnlChartProps) {
   const data = curves.current.map((pt, i) => ({
     f: pt.F.toNumber(),
     current: Math.round(pt.pnl.toNumber()),
     expiry: Math.round(curves.expiry[i].pnl.toNumber()),
   }))
+
+  // Clip the Y-axis so strategies with unlimited upside (e.g. Long Call) don't
+  // compress the breakeven area into an unreadable sliver at the bottom.
+  // Cap the top at 3× the absolute max loss; keep the actual top if it's smaller.
+  const allPnl = data.flatMap(d => [d.current, d.expiry])
+  const minPnl = Math.min(...allPnl)
+  const maxPnl = Math.max(...allPnl)
+  const yMin = Math.floor(minPnl * 1.1)
+  const yMax = Math.ceil(Math.min(maxPnl, Math.abs(minPnl) * 3))
 
   return (
     <ResponsiveContainer width="100%" height={height}>
@@ -73,6 +88,8 @@ export default function PnlChart({ curves, height = 340 }: PnlChartProps) {
         <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.4} />
         <XAxis
           dataKey="f"
+          type="number"
+          domain={['dataMin', 'dataMax']}
           tickFormatter={fmtNumber}
           label={{ value: '台指期（點）', position: 'insideBottomRight', offset: -8 }}
           tick={{ fontSize: 12 }}
@@ -82,11 +99,31 @@ export default function PnlChart({ curves, height = 340 }: PnlChartProps) {
           label={{ value: 'P&L (TWD)', angle: -90, position: 'insideLeft', offset: 8 }}
           tick={{ fontSize: 12 }}
           width={72}
+          domain={[yMin, yMax]}
         />
         <Tooltip content={<ChartTooltip />} />
         <Legend formatter={(value: string) => LABEL[value] ?? value} />
         {/* zero line */}
         <ReferenceLine y={0} stroke="#9e9e9e" strokeDasharray="4 4" />
+        {/* current futures price */}
+        {currentF !== undefined && (
+          <ReferenceLine
+            x={currentF}
+            stroke={COLOR_CURRENT_F}
+            strokeDasharray="4 4"
+            label={{ value: '現價', position: 'insideTopRight', fill: COLOR_CURRENT_F, fontSize: 11 }}
+          />
+        )}
+        {/* breakeven points */}
+        {breakevens?.map(be => (
+          <ReferenceLine
+            key={be}
+            x={be}
+            stroke={COLOR_BREAKEVEN}
+            strokeDasharray="4 4"
+            label={{ value: `損平 ${fmtNumber(be)}`, position: 'insideTopLeft', fill: COLOR_BREAKEVEN, fontSize: 11 }}
+          />
+        ))}
         <Line
           type="monotone"
           dataKey="current"
