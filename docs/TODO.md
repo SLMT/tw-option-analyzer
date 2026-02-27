@@ -110,7 +110,7 @@
     - `loadStrategyState(strategyKey)` / `saveStrategyState(strategyKey, state)`
   - 測試：storage helper 單測（可用 jsdom localStorage）
 
-- [ ] 4.5 表單狀態保存規則
+- [x] 4.5 表單狀態保存規則
   - 交付：欄位 blur 或停止輸入 1000ms 後寫入 localStorage（以 hook 實作）
   - 驗收：refresh 後資料仍存在（手動驗收項）
 
