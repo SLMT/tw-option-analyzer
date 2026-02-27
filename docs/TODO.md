@@ -81,7 +81,7 @@
   - 交付：`src/lib/options-engine/payoff/optionPayoff.ts`
   - 測試：手算 golden case（ITM/ATM/OTM）
 
-- [ ] 3.2 Long Call 策略計算（純計算）
+- [x] 3.2 Long Call 策略計算（純計算）
   - 交付：`src/lib/options-engine/strategies/long-call.ts`
     - input：F, K, premium(market), daysToExpiry, fee
     - 行為：先反推 IV -> 固定 IV -> 輸出 metrics + current/expiry P&L 曲線 + greeks
