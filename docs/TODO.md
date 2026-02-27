@@ -101,7 +101,7 @@
   - 交付：`src/features/<strategy>/routes.tsx`（或 page.tsx）＋ app route wiring
   - 驗收：能切換頁面
 
-- [ ] 4.3 shared UI：數字輸入元件（Decimal-aware）+ 基礎 validation（最小）
+- [x] 4.3 shared UI：數字輸入元件（Decimal-aware）+ 基礎 validation（最小）
   - 交付：`src/components/NumberField.tsx`（或等效）
   - 驗收：輸入空值/非數字時不爆炸（可顯示錯誤）
 
