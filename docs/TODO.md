@@ -69,7 +69,7 @@
   - 測試：對照第三方計算器：
     - Theta 誤差 <= 0.001；其餘誤差 <= 0.0001（以你設計為準）
 
-- [ ] 2.4 P&L 曲線生成器（固定 IV，掃 underlying 與 daysToExpiry）
+- [x] 2.4 P&L 曲線生成器（固定 IV，掃 underlying 與 daysToExpiry）
   - 交付：`src/lib/options-engine/strategies/common/pnlCurve.ts`
     - input：base market（F, days, ...）、range（min,max,step）、targetsDays（current & expiry）
     - output：兩條曲線資料 + breakeven（若可定義）
