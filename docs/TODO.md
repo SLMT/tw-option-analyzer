@@ -87,7 +87,7 @@
     - 行為：先反推 IV -> 固定 IV -> 輸出 metrics + current/expiry P&L 曲線 + greeks
   - 測試：至少 2 個 golden case（到期 payoff 對手算；greeks/price 對第三方）
 
-- [ ] 3.3 Long Put 策略計算（純計算）
+- [x] 3.3 Long Put 策略計算（純計算）
   - 交付：`src/lib/options-engine/strategies/long-put.ts`
   - 測試：至少 2 個 golden case
 
