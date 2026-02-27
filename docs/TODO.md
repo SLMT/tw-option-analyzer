@@ -105,7 +105,7 @@
   - 交付：`src/components/NumberField.tsx`（或等效）
   - 驗收：輸入空值/非數字時不爆炸（可顯示錯誤）
 
-- [ ] 4.4 localStorage persistence helper（namespace：`tw-option-analyzer:<strategy>`）
+- [x] 4.4 localStorage persistence helper（namespace：`tw-option-analyzer:<strategy>`）
   - 交付：`src/lib/storage/strategyStorage.ts`
     - `loadStrategyState(strategyKey)` / `saveStrategyState(strategyKey, state)`
   - 測試：storage helper 單測（可用 jsdom localStorage）
