@@ -130,7 +130,7 @@
     - 拖曳時即時更新 P&L 圖
   - 驗收：符合互動規格
 
-- [ ] 5.4 計算 debounce：停止輸入 500ms 後計算（可調整）
+- [x] 5.4 計算 debounce：停止輸入 500ms 後計算（可調整）
   - 交付：`useDebouncedValue` 或 `useDebouncedEffect`
   - 驗收：連續輸入不會卡；輸入後 <1s 出結果
 
