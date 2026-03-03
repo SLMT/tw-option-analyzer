@@ -136,7 +136,7 @@
 
 ## 6. Long Call 頁面（端到端串接：schema -> compute -> render）
 
-- [ ] 6.1 Long Call feature schema（input defaults + validation）
+- [x] 6.1 Long Call feature schema（input defaults + validation）
   - 交付：`src/features/long-call/schema.ts`
     - 欄位：F, K, premium, daysToExpiry, fee（最小）
   - 測試：schema default 值測試（可選）
