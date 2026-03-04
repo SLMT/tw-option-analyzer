@@ -141,7 +141,7 @@
     - 欄位：F, K, premium, daysToExpiry, fee（最小）
   - 測試：schema default 值測試（可選）
 
-- [ ] 6.2 Long Call compute glue（UI input -> options-engine）
+- [x] 6.2 Long Call compute glue（UI input -> options-engine）
   - 交付：`src/features/long-call/compute.ts`
     - 轉 Decimal、呼叫 engine、轉成 view model（含 fmt）
   - 測試：compute 單測（至少 1 組）
