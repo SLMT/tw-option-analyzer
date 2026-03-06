@@ -28,12 +28,12 @@ interface PnlChartProps {
   daysToExpiry?: number
   /** Maximum days to expiry — when provided the days slider is shown */
   maxDaysToExpiry?: number
-  /** Called when the user releases the days slider */
+  /** Called when the user changes the days slider */
   onDaysChange?: (days: number) => void
 }
 
-const COLOR_CURRENT = '#2196f3'
-const COLOR_EXPIRY = '#ff5722'
+const COLOR_CURRENT   = '#2196f3'
+const COLOR_EXPIRY    = '#ff5722'
 const COLOR_CURRENT_F = '#4caf50'
 const COLOR_BREAKEVEN = '#ffc107'
 
@@ -84,25 +84,24 @@ export default function PnlChart({
   onDaysChange,
 }: PnlChartProps) {
   const data = curves.current.map((pt, i) => ({
-    f: pt.F.toNumber(),
+    f:       pt.F.toNumber(),
     current: Math.round(pt.pnl.toNumber()),
-    expiry: Math.round(curves.expiry[i].pnl.toNumber()),
+    expiry:  Math.round(curves.expiry[i].pnl.toNumber()),
   }))
 
-  const fValues = data.map(d => d.f)
-  const dataFMin = fValues.length > 0 ? Math.min(...fValues) : 0
-  const dataFMax = fValues.length > 0 ? Math.max(...fValues) : 0
+  const fValues  = data.map(d => d.f)
+  const dataFMin = fValues.length > 0 ? Math.floor(Math.min(...fValues) / 100) * 100 : 0
+  const dataFMax = fValues.length > 0 ? Math.ceil(Math.max(...fValues) / 100) * 100 : 0
   const hasXRange = dataFMax > dataFMin
 
-  // X-axis range slider: local position + committed domain.
-  // Declared before Y-axis computation so the visible domain can constrain the Y scale.
-  const [sliderXRange, setSliderXRange] = useState<[number, number]>([dataFMin, dataFMax])
-  const [xDomain, setXDomain] = useState<[number, number]>([dataFMin, dataFMax])
+  const defaultCenter = currentF ?? (dataFMin + dataFMax) / 2
+  const initialXRange: [number, number] = [
+    Math.max(dataFMin, Math.floor((defaultCenter - 3000) / 100) * 100),
+    Math.min(dataFMax, Math.ceil((defaultCenter + 3000) / 100) * 100),
+  ]
+  const [sliderXRange, setSliderXRange] = useState<[number, number]>(initialXRange)
+  const [xDomain,      setXDomain]      = useState<[number, number]>(initialXRange)
 
-  // Clip the Y-axis so strategies with unlimited upside (e.g. Long Call) don't
-  // compress the breakeven area into an unreadable sliver at the bottom.
-  // Cap the top at 3× the absolute max loss; keep the actual top if it's smaller.
-  // Only consider data points within the current X domain so zooming in adjusts the Y scale.
   const visibleData = data.filter(d => d.f >= xDomain[0] && d.f <= xDomain[1])
   const allPnl = (visibleData.length > 0 ? visibleData : data).flatMap(d => [d.current, d.expiry])
   const minPnl = Math.min(...allPnl)
@@ -110,12 +109,9 @@ export default function PnlChart({
   const yMin = Math.floor(minPnl * 1.1)
   const yMax = Math.ceil(Math.min(maxPnl, Math.abs(minPnl) * 3))
 
-  // Days slider: local position updated on every onChange, parent notified on release
-  const initialDays = daysToExpiry ?? maxDaysToExpiry ?? 0
+  const initialDays    = daysToExpiry ?? maxDaysToExpiry ?? 0
   const [sliderDays, setSliderDays] = useState(initialDays)
-
   const showDaysSlider = maxDaysToExpiry !== undefined
-  const xStep = Math.max(1, Math.round((dataFMax - dataFMin) / 100))
 
   return (
     <Box>
@@ -140,9 +136,7 @@ export default function PnlChart({
           />
           <Tooltip content={<ChartTooltip />} />
           <Legend formatter={(value: string) => LABEL[value] ?? value} />
-          {/* zero line */}
           <ReferenceLine y={0} stroke="#9e9e9e" strokeDasharray="4 4" />
-          {/* current futures price */}
           {currentF !== undefined && (
             <ReferenceLine
               x={currentF}
@@ -151,7 +145,6 @@ export default function PnlChart({
               label={{ value: '現價', position: 'insideTopRight', fill: COLOR_CURRENT_F, fontSize: 11 }}
             />
           )}
-          {/* breakeven points */}
           {breakevens?.map(be => (
             <ReferenceLine
               key={be}
@@ -161,34 +154,27 @@ export default function PnlChart({
               label={{ value: `損平 ${fmtNumber(be)}`, position: 'insideTopLeft', fill: COLOR_BREAKEVEN, fontSize: 11 }}
             />
           ))}
-          <Line
-            type="monotone"
-            dataKey="current"
-            stroke={COLOR_CURRENT}
-            dot={false}
-            strokeWidth={2}
-          />
-          <Line
-            type="monotone"
-            dataKey="expiry"
-            stroke={COLOR_EXPIRY}
-            dot={false}
-            strokeWidth={2}
-          />
+          <Line type="monotone" dataKey="current" stroke={COLOR_CURRENT} dot={false} strokeWidth={2} />
+          <Line type="monotone" dataKey="expiry"  stroke={COLOR_EXPIRY}  dot={false} strokeWidth={2} />
         </LineChart>
       </ResponsiveContainer>
 
       <Box sx={{ px: 3, pt: 2 }}>
         {showDaysSlider && (
           <Box sx={{ mb: 2 }}>
-            <Typography variant="caption" color="text.secondary">
-              距到期剩餘日：<strong>{sliderDays}</strong> 天
+            <Typography variant="body2" fontWeight={500}>
+              距到期剩餘日：
+              <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
+                {sliderDays}
+              </Box>
+              {' 天'}
             </Typography>
             <Slider
               value={sliderDays}
               min={0}
               max={maxDaysToExpiry}
               step={1}
+              marks
               size="small"
               onChange={(_, v) => { setSliderDays(v as number); onDaysChange?.(v as number) }}
               aria-label="距到期剩餘日"
@@ -197,16 +183,21 @@ export default function PnlChart({
         )}
         {hasXRange && (
           <Box>
-            <Typography variant="caption" color="text.secondary">
-              X 軸範圍：<strong>{fmtNumber(sliderXRange[0])}</strong>
+            <Typography variant="body2" fontWeight={500}>
+              X 軸範圍：
+              <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
+                {fmtNumber(sliderXRange[0])}
+              </Box>
               {' – '}
-              <strong>{fmtNumber(sliderXRange[1])}</strong>
+              <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
+                {fmtNumber(sliderXRange[1])}
+              </Box>
             </Typography>
             <Slider
               value={sliderXRange}
               min={dataFMin}
               max={dataFMax}
-              step={xStep}
+              step={100}
               size="small"
               onChange={(_, v) => { setSliderXRange(v as [number, number]); setXDomain(v as [number, number]) }}
               getAriaLabel={(i) => (i === 0 ? 'X 軸最小值' : 'X 軸最大值')}

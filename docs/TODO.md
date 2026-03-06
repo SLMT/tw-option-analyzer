@@ -146,13 +146,13 @@
     - 轉 Decimal、呼叫 engine、轉成 view model（含 fmt）
   - 測試：compute 單測（至少 1 組）
 
-- [ ] 6.3 Long Call page：表單 + 結果卡片 + P&L 圖
+- [x] 6.3 Long Call page：表單 + 結果卡片 + P&L 圖
   - 交付：顯示：
     - 所需資本 / 最大收益 / 最大損失 / 損益平衡 / 最大報酬率 / greeks
     - P&L chart（current vs expiry）
   - 驗收：無 console error；refresh 保留狀態
 
-- [ ] 6.4 implied vol 失敗 UI：顯示 error banner/alert 且不畫錯誤圖
+- [x] 6.4 implied vol 失敗 UI：顯示 error banner/alert 且不畫錯誤圖
   - 交付：錯誤狀態顯示（MUI Alert）
   - 驗收：輸入極端值能看到錯誤提示
 
