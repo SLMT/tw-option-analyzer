@@ -170,7 +170,7 @@
 > 每個策略建議固定拆成 4 個 commits：schema / engine strategy / compute glue / page。
 
 ### Bull Call Spread
-- [ ] 8.1 schema（買低賣高：K1,K2,premium1,premium2,days,fee,F）
+- [x] 8.1 schema（買低賣高：K1,K2,premium1,premium2,days,fee,F）
 - [ ] 8.2 engine：`strategies/bull-call-spread.ts`（含 golden tests）
 - [ ] 8.3 compute glue
 - [ ] 8.4 page UI（含 chart/metrics/errors/persistence）
