@@ -34,6 +34,7 @@ export interface LongPutInput {
 export interface LongPutResult {
   metrics: ResultMetrics
   curves: PnlCurves
+  sigma: Decimal
 }
 
 /**
@@ -120,5 +121,5 @@ export function calcLongPut(input: LongPutInput): EngineResult<LongPutResult> {
     greeks,
   }
 
-  return ok({ metrics, curves })
+  return ok({ metrics, curves, sigma })
 }
