@@ -107,24 +107,18 @@ fallback：system-ui, sans-serif
 
 # 6. 字級規則
 
-| 角色           | 規格                                                         |
-| -------------- | ------------------------------------------------------------ |
-| App 標題       | 20px、font-bold                                              |
-| 策略面板主標題 | 20px、font-semibold、語意色                                  |
-| 子區塊標題     | 14px、font-semibold、語意色                                  |
-| KPI 指標標籤   | **10px**、font-bold、uppercase、tracking-widest              |
-| KPI 指標數值   | **20px**（text-xl）、font-bold、font-mono、text-white        |
-| Greek 指標標籤 | 12px、font-black、text-slate-500、uppercase、tracking-widest |
-| Greek 指標數值 | **24–30px**（text-2xl/3xl）、font-mono、font-black           |
-| Input 欄位標籤 | 10px、text-slate-500、uppercase、font-bold                   |
-| Input 欄位值   | 14px、text-sm、text-white、font-mono                         |
-| 附注小字       | 10px、text-slate-500、font-medium                            |
-
-規則：
-
-- KPI 標籤刻意 10px 極小，但以 uppercase + tracking-widest 保持結構感
-- Greek 數值比 KPI 數值更大（24–30px vs 20px），搭配描述文字補充語意
-- label 必須比數值小
+| 角色           | 規格                                                              |
+| -------------- | ----------------------------------------------------------------- |
+| App 標題       | text-xl、font-bold                                                |
+| 策略面板主標題 | text-xl、font-semibold、語意色                                    |
+| 子區塊標題     | text-lg、font-semibold、語意色                                    |
+| KPI 指標標籤   | text-base、font-bold、uppercase、tracking-widest                  |
+| KPI 指標數值   | text-xl、font-bold、font-mono、text-white                         |
+| Greek 指標標籤 | text-base、font-black、text-slate-500、uppercase、tracking-widest |
+| Greek 指標數值 | text-xl、font-mono、font-black                                    |
+| Input 欄位標籤 | text-sm、text-slate-500、uppercase、font-bold                     |
+| Input 欄位值   | text-base、text-white、font-mono                                  |
+| 附注小字       | text-sm、text-slate-500、font-medium                              |
 
 ---
 
