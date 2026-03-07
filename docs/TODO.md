@@ -173,7 +173,7 @@
 - [x] 8.1 schema（買低賣高：K1,K2,premium1,premium2,days,fee,F）
 - [x] 8.2 engine：`strategies/bull-call-spread.ts`（含 golden tests）
 - [x] 8.3 compute glue
-- [ ] 8.4 page UI（含 chart/metrics/errors/persistence）
+- [x] 8.4 page UI（含 chart/metrics/errors/persistence）
 
 ### Bull Put Spread
 - [ ] 8.5 schema

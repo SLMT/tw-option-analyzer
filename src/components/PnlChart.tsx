@@ -92,8 +92,9 @@ export default function PnlChart({
   const allPnl = (visibleData.length > 0 ? visibleData : data).flatMap(d => [d.current, d.expiry])
   const minPnl = Math.min(...allPnl)
   const maxPnl = Math.max(...allPnl)
-  const yMin = Math.floor(minPnl * 1.1)
-  const yMax = Math.ceil(Math.min(maxPnl, Math.abs(minPnl) * 3))
+  const yPad = Math.max(Math.abs(maxPnl - minPnl) * 0.1, 1)
+  const yMin = Math.floor(minPnl - yPad)
+  const yMax = Math.ceil(maxPnl + yPad)
 
   const initialDays = daysToExpiry ?? maxDaysToExpiry ?? 0
   const [sliderDays, setSliderDays] = useState(initialDays)
