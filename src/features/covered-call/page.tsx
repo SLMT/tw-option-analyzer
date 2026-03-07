@@ -1,5 +1,3 @@
-import Typography from '@mui/material/Typography'
-
 export default function CoveredCallPage() {
-  return <Typography variant="h5">Covered Call</Typography>
+  return <h2 className="text-xl font-semibold text-slate-400">Covered Call</h2>
 }

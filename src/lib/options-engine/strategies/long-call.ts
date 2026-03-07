@@ -34,6 +34,7 @@ export interface LongCallInput {
 export interface LongCallResult {
   metrics: ResultMetrics
   curves: PnlCurves
+  sigma: Decimal
 }
 
 /**
@@ -113,5 +114,5 @@ export function calcLongCall(input: LongCallInput): EngineResult<LongCallResult>
     greeks,
   }
 
-  return ok({ metrics, curves })
+  return ok({ metrics, curves, sigma })
 }

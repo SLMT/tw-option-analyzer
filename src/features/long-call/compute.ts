@@ -20,6 +20,8 @@ export interface LongCallMetricsView {
   vega: string
   /** Theta（每日） */
   theta: string
+  /** 隱含波動率（百分比字串，例如 "23.4%"） */
+  inferredIV: string
 }
 
 export interface LongCallComputeResult {
@@ -55,7 +57,7 @@ export function computeLongCall(
     return { ok: false, message: result.error.message }
   }
 
-  const { metrics, curves } = result.value
+  const { metrics, curves, sigma } = result.value
 
   const metricsView: LongCallMetricsView = {
     capital: fmt2(metrics.capital),
@@ -65,6 +67,7 @@ export function computeLongCall(
     gamma: metrics.greeks.gamma.toSignificantDigits(4).toString(),
     vega: fmt2(metrics.greeks.vega),
     theta: fmt2(metrics.greeks.theta),
+    inferredIV: sigma.mul(100).toFixed(1) + '%',
   }
 
   return { ok: true, metrics: metricsView, curves }

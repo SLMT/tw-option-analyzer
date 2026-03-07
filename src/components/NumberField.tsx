@@ -1,13 +1,13 @@
-import TextField, { TextFieldProps } from '@mui/material/TextField'
 import Decimal from 'decimal.js'
 import { useState } from 'react'
 
-type NumberFieldProps = Omit<TextFieldProps, 'value' | 'onChange' | 'type'> & {
-  /** Current numeric value (used only to initialise internal string state) */
+interface NumberFieldProps {
+  label: string
   value: Decimal
   onChange: (value: Decimal) => void
-  /** Error message shown when input is empty or non-numeric */
+  onBlur?: () => void
   invalidText?: string
+  className?: string
 }
 
 /**
@@ -22,11 +22,12 @@ type NumberFieldProps = Omit<TextFieldProps, 'value' | 'onChange' | 'type'> & {
  * initial value.
  */
 export default function NumberField({
+  label,
   value,
   onChange,
+  onBlur,
   invalidText = '請輸入有效數字',
-  helperText,
-  ...rest
+  className,
 }: NumberFieldProps) {
   const [raw, setRaw] = useState(() => value.toString())
   const [hasError, setHasError] = useState(false)
@@ -50,13 +51,26 @@ export default function NumberField({
   }
 
   return (
-    <TextField
-      {...rest}
-      value={raw}
-      onChange={handleChange}
-      error={hasError || rest.error}
-      helperText={hasError ? invalidText : helperText}
-      inputProps={{ inputMode: 'decimal', ...rest.inputProps }}
-    />
+    <div className={className}>
+      <label className="block text-sm text-slate-500 uppercase font-bold mb-1">
+        {label}
+      </label>
+      <input
+        type="text"
+        inputMode="decimal"
+        value={raw}
+        onChange={handleChange}
+        onBlur={onBlur}
+        className={[
+          'w-full bg-slate-900 rounded-md py-1.5 px-3 text-base text-white font-mono outline-none transition-colors',
+          hasError
+            ? 'border border-rose-500 focus:border-rose-400'
+            : 'border border-slate-700 focus:border-slate-500',
+        ].join(' ')}
+      />
+      {hasError && (
+        <p className="text-[10px] text-rose-400 mt-1">{invalidText}</p>
+      )}
+    </div>
   )
 }

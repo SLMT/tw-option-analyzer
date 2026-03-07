@@ -1,5 +1,3 @@
-import Typography from '@mui/material/Typography'
-
 export default function BullCallSpreadPage() {
-  return <Typography variant="h5">Bull Call Spread</Typography>
+  return <h2 className="text-xl font-semibold text-slate-400">Bull Call Spread</h2>
 }

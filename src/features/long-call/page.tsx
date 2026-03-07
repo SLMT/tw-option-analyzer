@@ -1,13 +1,20 @@
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Divider from '@mui/material/Divider'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
+import {
+  Activity,
+  AlertCircle,
+  Clock,
+  Coins,
+  Globe,
+  Hash,
+  Layers,
+  ShieldCheck,
+  TrendingUp,
+  Wind,
+  Zap,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import Decimal from 'decimal.js'
 import { useMemo, useState } from 'react'
+import KpiBlock from '../../components/KpiBlock'
 import NumberField from '../../components/NumberField'
 import PnlChart from '../../components/PnlChart'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
@@ -17,30 +24,36 @@ import { LONG_CALL_DEFAULTS, isLongCallFormValid, type LongCallFormValues } from
 
 const STRATEGY_KEY = 'long-call'
 
-function MetricRow({
-  label,
-  value,
-  color,
-}: {
-  label: string
-  value: string
-  color?: 'success.main' | 'error.main' | 'text.primary'
-}) {
-  return (
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', py: 0.75 }}>
-      <Typography variant="body2" color="text.secondary">{label}</Typography>
-      <Typography variant="body2" fontWeight={700} color={color ?? 'text.primary'}>
-        {value}
-      </Typography>
-    </Box>
-  )
+function fmtNum(s: string): string {
+  const n = parseFloat(s)
+  if (isNaN(n)) return s
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+interface GreekCardProps {
+  icon: LucideIcon
+  label: string
+  value: string
+  description: string
+}
+
+function GreekCard({ icon, label, value, description }: GreekCardProps) {
+  const Icon = icon
+  const num = parseFloat(value)
+  const isPositive = !isNaN(num) && num > 0
+  const isNegative = !isNaN(num) && num < 0
+  const colorClass = isPositive ? 'text-emerald-400' : isNegative ? 'text-rose-400' : 'text-white'
+  const displayValue = isPositive ? `+${value}` : value
+
   return (
-    <Typography variant="h6" sx={{ mb: 1.5 }}>
-      {children}
-    </Typography>
+    <div className="bg-slate-900/60 p-4 rounded-lg shadow-inner">
+      <div className="flex items-center gap-1.5 mb-2">
+        <Icon className="w-4 h-4 text-slate-500" />
+        <span className="text-base font-black text-slate-500 uppercase tracking-widest">{label}</span>
+      </div>
+      <div className={`text-xl font-mono font-black mb-1 ${colorClass}`}>{displayValue}</div>
+      <div className="text-sm text-slate-500 font-medium">{description}</div>
+    </div>
   )
 }
 
@@ -72,127 +85,177 @@ export default function LongCallPage() {
   const breakeven = metrics ? Number(metrics.breakeven) : undefined
 
   return (
-    <Box>
-      <Typography variant="h4" sx={{ mb: 3, fontWeight: 600 }}>Long Call</Typography>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-      <Grid container spacing={2} alignItems="flex-start">
+      {/* ── Left Input Panel ─────────────────────────────── */}
+      <div className="lg:col-span-4 bg-slate-900 p-6 rounded-xl border border-slate-700 shadow-lg">
+        <div className="flex items-center gap-2 mb-5">
+          <TrendingUp className="w-5 h-5 text-emerald-400" />
+          <h2 className="text-xl font-semibold text-emerald-400">Long Call</h2>
+        </div>
 
-        {/* ── Left: Input Form ──────────────────────────────────────── */}
-        <Grid size={{ xs: 12, md: 4 }}>
-          <Card>
-            <CardContent>
-              <SectionTitle>市場參數</SectionTitle>
-              <Stack spacing={2}>
-                <NumberField
-                  label="近月台指期（F）"
-                  value={new Decimal(form.F || '0')}
-                  onChange={v => handleField('F', v)}
-                  onBlur={saveNow}
-                  fullWidth
-                  size="small"
-                  invalidText="請輸入正數"
-                />
-                <NumberField
-                  label="履約價（K）"
-                  value={new Decimal(form.K || '0')}
-                  onChange={v => handleField('K', v)}
-                  onBlur={saveNow}
-                  fullWidth
-                  size="small"
-                  invalidText="請輸入正數"
-                />
-                <NumberField
-                  label="市場權利金（點）"
-                  value={new Decimal(form.premium || '0')}
-                  onChange={v => handleField('premium', v)}
-                  onBlur={saveNow}
-                  fullWidth
-                  size="small"
-                  invalidText="請輸入正數"
-                />
-                <NumberField
-                  label="距到期日數"
-                  value={new Decimal(form.daysToExpiry || '0')}
-                  onChange={v => handleField('daysToExpiry', v)}
-                  onBlur={saveNow}
-                  fullWidth
-                  size="small"
-                  invalidText="請輸入非負數"
-                />
-                <NumberField
-                  label="單向手續費（TWD/口）"
-                  value={new Decimal(form.fee || '0')}
-                  onChange={v => handleField('fee', v)}
-                  onBlur={saveNow}
-                  fullWidth
-                  size="small"
-                  invalidText="請輸入非負數"
-                />
-              </Stack>
-            </CardContent>
-          </Card>
-        </Grid>
+        {/* Sub-block: 市場資料 */}
+        <div className="bg-slate-950 p-4 rounded-lg border border-slate-800 mb-4">
+          <div className="flex items-center gap-2 mb-3">
+            <Globe className="w-4 h-4 text-emerald-400" />
+            <span className="text-lg font-semibold text-emerald-400">市場資料</span>
+          </div>
+          <NumberField
+            label="近月台指期（F）"
+            value={new Decimal(form.F || '0')}
+            onChange={v => handleField('F', v)}
+            onBlur={saveNow}
+            invalidText="請輸入正數"
+          />
+        </div>
 
-        {/* ── Right: Metrics + Chart ────────────────────────────────── */}
-        <Grid size={{ xs: 12, md: 8 }}>
-          <Stack spacing={2}>
+        {/* Sub-block: 選擇權參數 */}
+        <div className="bg-slate-950 p-4 rounded-lg border border-slate-800">
+          <div className="flex items-center gap-2 mb-3">
+            <Layers className="w-4 h-4 text-emerald-400" />
+            <span className="text-lg font-semibold text-emerald-400">選擇權參數</span>
+          </div>
+          <div className="space-y-3">
+            <NumberField
+              label="履約價（K）"
+              value={new Decimal(form.K || '0')}
+              onChange={v => handleField('K', v)}
+              onBlur={saveNow}
+              invalidText="請輸入正數"
+            />
+            <NumberField
+              label="市場權利金（點）"
+              value={new Decimal(form.premium || '0')}
+              onChange={v => handleField('premium', v)}
+              onBlur={saveNow}
+              invalidText="請輸入正數"
+            />
+            <NumberField
+              label="距到期日數"
+              value={new Decimal(form.daysToExpiry || '0')}
+              onChange={v => handleField('daysToExpiry', v)}
+              onBlur={saveNow}
+              invalidText="請輸入非負數"
+            />
+            <NumberField
+              label="單向手續費（TWD/口）"
+              value={new Decimal(form.fee || '0')}
+              onChange={v => handleField('fee', v)}
+              onBlur={saveNow}
+              invalidText="請輸入非負數"
+            />
 
-            {errorMessage && (
-              <Alert severity="error">{errorMessage}</Alert>
-            )}
+            {/* Read-only Inferred IV */}
+            <div>
+              <div className="text-sm text-slate-500 uppercase font-bold mb-1">隱含波動率 (IV)</div>
+              <div className="w-full bg-slate-800 border border-slate-700 rounded-md py-1.5 px-3 text-base font-mono text-emerald-400">
+                {metrics?.inferredIV ?? '—'}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            {metrics && (
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Card>
-                    <CardContent>
-                      <SectionTitle>損益指標</SectionTitle>
-                      <Divider sx={{ mb: 1 }} />
-                      <MetricRow label="所需資本" value={`${metrics.capital} TWD`} />
-                      <MetricRow label="最大損失" value={`${metrics.maxLoss} TWD`} color="error.main" />
-                      <MetricRow label="最大收益" value="無上限" color="success.main" />
-                      <MetricRow label="最大報酬率" value="無上限" color="success.main" />
-                      <Divider sx={{ my: 1 }} />
-                      <MetricRow label="損益平衡點" value={`${metrics.breakeven} 點`} />
-                    </CardContent>
-                  </Card>
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Card>
-                    <CardContent>
-                      <SectionTitle>Greeks</SectionTitle>
-                      <Divider sx={{ mb: 1 }} />
-                      <MetricRow label="Delta (Δ)" value={metrics.delta} />
-                      <MetricRow label="Gamma (Γ)" value={metrics.gamma} />
-                      <MetricRow label="Vega (ν)" value={metrics.vega} />
-                      <MetricRow label="Theta (Θ) / 日" value={metrics.theta} color="error.main" />
-                    </CardContent>
-                  </Card>
-                </Grid>
-              </Grid>
-            )}
+      {/* ── Right Column ─────────────────────────────────── */}
+      <div className="lg:col-span-8 space-y-6">
 
-            {curves && (
-              <Card>
-                <CardContent>
-                  <SectionTitle>P&amp;L 圖表</SectionTitle>
-                  <Divider sx={{ mb: 2 }} />
-                  <PnlChart
-                    curves={curves}
-                    currentF={Number(form.F)}
-                    breakevens={breakeven !== undefined ? [breakeven] : undefined}
-                    daysToExpiry={currentDays}
-                    maxDaysToExpiry={Number(form.daysToExpiry)}
-                    onDaysChange={setCurrentDays}
-                  />
-                </CardContent>
-              </Card>
-            )}
+        {/* Error Alert */}
+        {errorMessage && (
+          <div className="flex items-start gap-3 bg-rose-950/50 border border-rose-700 text-rose-400 p-4 rounded-xl">
+            <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+            <span className="text-sm">{errorMessage}</span>
+          </div>
+        )}
 
-          </Stack>
-        </Grid>
+        {/* KPI Cards */}
+        {metrics && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <KpiBlock
+              label="所需資本"
+              value={fmtNum(metrics.capital)}
+              unit="TWD"
+              icon={Coins}
+              semantic="blue"
+            />
+            <KpiBlock
+              label="最大損失"
+              value={fmtNum(metrics.maxLoss)}
+              unit="TWD"
+              icon={AlertCircle}
+              semantic="rose"
+            />
+            <KpiBlock
+              label="最大收益"
+              value="∞"
+              icon={TrendingUp}
+              semantic="emerald"
+            />
+            <KpiBlock
+              label="損益平衡點"
+              value={fmtNum(metrics.breakeven)}
+              unit="點"
+              icon={ShieldCheck}
+              semantic="amber"
+            />
+          </div>
+        )}
 
-      </Grid>
-    </Box>
+        {/* PnL Chart (self-contained) */}
+        {curves && (
+          <PnlChart
+            curves={curves}
+            currentF={Number(form.F)}
+            breakevens={breakeven !== undefined ? [breakeven] : undefined}
+            daysToExpiry={currentDays}
+            maxDaysToExpiry={Number(form.daysToExpiry)}
+            onDaysChange={setCurrentDays}
+          />
+        )}
+
+        {/* Greeks Panel */}
+        {metrics && (
+          <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-2">
+                <Activity className="w-4 h-4 text-white" />
+                <h3 className="text-lg font-semibold text-white">Greeks</h3>
+              </div>
+              <div className="flex items-center gap-1.5 bg-amber-950/50 border border-amber-800 rounded-md px-2.5 py-1">
+                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-xs font-mono text-amber-400">IV {metrics.inferredIV}</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <GreekCard
+                icon={TrendingUp}
+                label="Delta (Δ)"
+                value={metrics.delta}
+                description="標的價格每變動1點，選擇權價格變動量"
+              />
+              <GreekCard
+                icon={Hash}
+                label="Gamma (Γ)"
+                value={metrics.gamma}
+                description="Delta 相對標的價格的變化速率"
+              />
+              <GreekCard
+                icon={Wind}
+                label="Vega (ν)"
+                value={metrics.vega}
+                description="隱含波動率每變動1%，選擇權價格變動量"
+              />
+              <GreekCard
+                icon={Clock}
+                label="Theta (Θ)"
+                value={metrics.theta}
+                description="每日時間價值耗損（TWD/口）"
+              />
+            </div>
+          </div>
+        )}
+
+      </div>
+    </div>
   )
 }

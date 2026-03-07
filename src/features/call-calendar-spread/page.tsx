@@ -1,5 +1,3 @@
-import Typography from '@mui/material/Typography'
-
 export default function CallCalendarSpreadPage() {
-  return <Typography variant="h5">Call Calendar Spread</Typography>
+  return <h2 className="text-xl font-semibold text-slate-400">Call Calendar Spread</h2>
 }

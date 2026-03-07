@@ -1,5 +1,3 @@
-import Typography from '@mui/material/Typography'
-
 export default function LongPutPage() {
-  return <Typography variant="h5">Long Put</Typography>
+  return <h2 className="text-xl font-semibold text-slate-400">Long Put</h2>
 }
