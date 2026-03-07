@@ -161,7 +161,7 @@
 - [x] 7.1 Long Put schema
 - [x] 7.2 Long Put compute
 - [x] 7.3 Long Put page（表單 + metrics + chart）
-- [ ] 7.4 Long Put 錯誤 UI（與 Long Call 一致）
+- [x] 7.4 Long Put 錯誤 UI（與 Long Call 一致）
 
 ---
 
