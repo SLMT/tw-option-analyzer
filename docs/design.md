@@ -80,12 +80,19 @@ P&L 分析圖應以互動式的圖形界面顯示，並展示以下資訊：
 
 ### CSS 視覺框架
 
-**選擇： MUI**
+**選擇： Tailwind CSS**
 
-原因：
+選擇 Tailwind 而非常見的 MUI 的原因：
 
-- 與 React 搭配順暢
-- 現在主流的視覺框架之一
+- 之前寫的 Prototype 是以 Tailwind 實作
+- Tailwind 的 utility-first 方式比 MUI theme override 更直接：`bg-slate-800 p-4 rounded-xl` 一行完成，MUI 需要 `createTheme` + `sx` 多層配置
+- 不與 MUI 預設元件樣式打架，不需要大量 `styleOverrides` 還原預設值
+- 圖表庫：**Recharts**
+- 輸入元件：
+  - 使用原生 `<input>` 搭配 Tailwind 樣式。
+  - `NumberField` 元件自行實作 validation 邏輯。
+
+視覺規範（顏色、字型、元件結構）定義於 `docs/ui-spec.md`。
 
 ### 語言與型別策略
 
