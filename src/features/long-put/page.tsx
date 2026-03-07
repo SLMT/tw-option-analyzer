@@ -28,7 +28,7 @@ const STRATEGY_KEY = 'long-put'
 function fmtNum(s: string): string {
   const n = parseFloat(s)
   if (isNaN(n)) return s
-  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return n.toLocaleString('en-US', { maximumFractionDigits: 0 })
 }
 
 interface GreekCardProps {
