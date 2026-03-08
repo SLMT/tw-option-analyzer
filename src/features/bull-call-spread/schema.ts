@@ -18,6 +18,8 @@ export interface BullCallSpreadFormValues {
   daysToExpiry: string
   /** 單向手續費（每口，TWD） */
   fee: string
+  /** 口數 */
+  contracts: string
 }
 
 /** 表單預設值 */
@@ -29,6 +31,7 @@ export const BULL_CALL_SPREAD_DEFAULTS: BullCallSpreadFormValues = {
   premium2: '400',
   daysToExpiry: '30',
   fee: '25',
+  contracts: '1',
 }
 
 export interface BullCallSpreadValidationErrors {
@@ -39,6 +42,7 @@ export interface BullCallSpreadValidationErrors {
   premium2?: string
   daysToExpiry?: string
   fee?: string
+  contracts?: string
 }
 
 /** 驗證表單並回傳錯誤訊息（空物件代表無錯誤） */
@@ -84,6 +88,11 @@ export function validateBullCallSpreadForm(
   const fee = Number(values.fee)
   if (!values.fee || isNaN(fee) || fee < 0) {
     errors.fee = '手續費須為非負數'
+  }
+
+  const contracts = Number(values.contracts)
+  if (!values.contracts || isNaN(contracts) || contracts < 1 || !Number.isInteger(contracts)) {
+    errors.contracts = '口數須為正整數'
   }
 
   return errors

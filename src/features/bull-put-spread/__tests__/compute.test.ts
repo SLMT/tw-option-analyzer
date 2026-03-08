@@ -24,6 +24,7 @@ const validValues = {
   premium2:     marketPremium2.toString(),
   daysToExpiry: String(DAYS),
   fee:          FEE.toString(),
+  contracts:    '1',
 }
 
 describe('computeBullPutSpread — success', () => {

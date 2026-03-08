@@ -59,7 +59,7 @@ export function computeBullPutSpread(
   const daysToExpiry = Number(values.daysToExpiry)
   const fee = toDecimal(values.fee)
 
-  const result = calcBullPutSpread({ F, K1, K2, premium1, premium2, daysToExpiry, fee, currentDays })
+  const result = calcBullPutSpread({ F, K1, K2, premium1, premium2, daysToExpiry, fee, contracts: Number(values.contracts), currentDays })
 
   if (!result.ok) {
     return { ok: false, message: result.error.message }

@@ -11,7 +11,7 @@ describe('BULL_PUT_SPREAD_DEFAULTS', () => {
   })
 
   it('預設值欄位應全部存在且為字串', () => {
-    const keys = ['F', 'K1', 'K2', 'premium1', 'premium2', 'daysToExpiry', 'fee'] as const
+    const keys = ['F', 'K1', 'K2', 'premium1', 'premium2', 'daysToExpiry', 'fee', 'contracts'] as const
     for (const key of keys) {
       expect(typeof BULL_PUT_SPREAD_DEFAULTS[key]).toBe('string')
     }
@@ -40,6 +40,7 @@ describe('validateBullPutSpreadForm', () => {
       premium2: '300',
       daysToExpiry: '30',
       fee: '25',
+      contracts: '1',
     })
     expect(errors).toEqual({})
   })
@@ -158,6 +159,21 @@ describe('validateBullPutSpreadForm', () => {
     expect(errors.premium2).toBeUndefined()
   })
 
+  it('contracts 為 0 時應回傳錯誤', () => {
+    const errors = validateBullPutSpreadForm({ ...BULL_PUT_SPREAD_DEFAULTS, contracts: '0' })
+    expect(errors.contracts).toBeDefined()
+  })
+
+  it('contracts 為非整數字串時應回傳錯誤', () => {
+    const errors = validateBullPutSpreadForm({ ...BULL_PUT_SPREAD_DEFAULTS, contracts: 'abc' })
+    expect(errors.contracts).toBeDefined()
+  })
+
+  it('contracts 為 1 時應通過', () => {
+    const errors = validateBullPutSpreadForm({ ...BULL_PUT_SPREAD_DEFAULTS, contracts: '1' })
+    expect(errors.contracts).toBeUndefined()
+  })
+
   it('多欄位同時錯誤應分別回傳對應錯誤', () => {
     const errors = validateBullPutSpreadForm({
       F: '0',
@@ -167,6 +183,7 @@ describe('validateBullPutSpreadForm', () => {
       premium2: '-1',
       daysToExpiry: '-5',
       fee: '-1',
+      contracts: '0',
     })
     expect(errors.F).toBeDefined()
     expect(errors.K1).toBeDefined()
@@ -175,5 +192,6 @@ describe('validateBullPutSpreadForm', () => {
     expect(errors.premium2).toBeDefined()
     expect(errors.daysToExpiry).toBeDefined()
     expect(errors.fee).toBeDefined()
+    expect(errors.contracts).toBeDefined()
   })
 })

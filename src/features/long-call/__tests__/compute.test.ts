@@ -24,6 +24,7 @@ const validValues = {
   premium: marketPremium.toString(),
   daysToExpiry: String(DAYS),
   fee: FEE.toString(),
+  contracts: '1',
 }
 
 describe('computeLongCall — success', () => {

@@ -145,6 +145,13 @@ export default function LongPutPage() {
               onBlur={saveNow}
               invalidText="請輸入非負數"
             />
+            <NumberField
+              label="口數"
+              value={new Decimal(form.contracts || '1')}
+              onChange={v => handleField('contracts', v)}
+              onBlur={saveNow}
+              invalidText="請輸入正整數"
+            />
 
             {/* Read-only Inferred IV */}
             <div>

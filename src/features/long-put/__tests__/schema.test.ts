@@ -11,7 +11,7 @@ describe('LONG_PUT_DEFAULTS', () => {
   })
 
   it('預設值欄位應全部存在且為字串', () => {
-    const keys = ['F', 'K', 'premium', 'daysToExpiry', 'fee'] as const
+    const keys = ['F', 'K', 'premium', 'daysToExpiry', 'fee', 'contracts'] as const
     for (const key of keys) {
       expect(typeof LONG_PUT_DEFAULTS[key]).toBe('string')
     }
@@ -26,6 +26,7 @@ describe('validateLongPutForm', () => {
       premium: '200',
       daysToExpiry: '30',
       fee: '25',
+      contracts: '1',
     })
     expect(errors).toEqual({})
   })
@@ -75,6 +76,21 @@ describe('validateLongPutForm', () => {
     expect(errors.fee).toBeDefined()
   })
 
+  it('contracts 為 0 時應回傳錯誤', () => {
+    const errors = validateLongPutForm({ ...LONG_PUT_DEFAULTS, contracts: '0' })
+    expect(errors.contracts).toBeDefined()
+  })
+
+  it('contracts 為非整數字串時應回傳錯誤', () => {
+    const errors = validateLongPutForm({ ...LONG_PUT_DEFAULTS, contracts: 'abc' })
+    expect(errors.contracts).toBeDefined()
+  })
+
+  it('contracts 為 1 時應通過', () => {
+    const errors = validateLongPutForm({ ...LONG_PUT_DEFAULTS, contracts: '1' })
+    expect(errors.contracts).toBeUndefined()
+  })
+
   it('多欄位同時錯誤應分別回傳對應錯誤', () => {
     const errors = validateLongPutForm({
       F: '0',
@@ -82,11 +98,13 @@ describe('validateLongPutForm', () => {
       premium: 'abc',
       daysToExpiry: '-5',
       fee: '-1',
+      contracts: '0',
     })
     expect(errors.F).toBeDefined()
     expect(errors.K).toBeDefined()
     expect(errors.premium).toBeDefined()
     expect(errors.daysToExpiry).toBeDefined()
     expect(errors.fee).toBeDefined()
+    expect(errors.contracts).toBeDefined()
   })
 })

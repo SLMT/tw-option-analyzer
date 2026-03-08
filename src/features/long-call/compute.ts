@@ -51,7 +51,7 @@ export function computeLongCall(
   const daysToExpiry = Number(values.daysToExpiry)
   const fee = toDecimal(values.fee)
 
-  const result = calcLongCall({ F, K, premium, daysToExpiry, fee, currentDays })
+  const result = calcLongCall({ F, K, premium, daysToExpiry, fee, contracts: Number(values.contracts), currentDays })
 
   if (!result.ok) {
     return { ok: false, message: result.error.message }
