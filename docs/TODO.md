@@ -179,7 +179,7 @@
 - [x] 8.5 schema
 - [x] 8.6 engine：`strategies/bull-put-spread.ts`（含 golden tests）
 - [x] 8.7 compute glue
-- [ ] 8.8 page UI
+- [x] 8.8 page UI
 
 ### Covered Call
 - [ ] 8.9 schema（現貨/期貨部位 + short call）
