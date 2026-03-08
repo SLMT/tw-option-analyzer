@@ -178,7 +178,7 @@
 ### Bull Put Spread
 - [x] 8.5 schema
 - [x] 8.6 engine：`strategies/bull-put-spread.ts`（含 golden tests）
-- [ ] 8.7 compute glue
+- [x] 8.7 compute glue
 - [ ] 8.8 page UI
 
 ### Covered Call
