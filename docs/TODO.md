@@ -176,7 +176,7 @@
 - [x] 8.4 page UI（含 chart/metrics/errors/persistence）
 
 ### Bull Put Spread
-- [ ] 8.5 schema
+- [x] 8.5 schema
 - [ ] 8.6 engine：`strategies/bull-put-spread.ts`（含 golden tests）
 - [ ] 8.7 compute glue
 - [ ] 8.8 page UI
