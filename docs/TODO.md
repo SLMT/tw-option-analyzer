@@ -193,6 +193,24 @@
 - [ ] 8.15 compute glue
 - [ ] 8.16 page UI
 
+### Bear Call Spread
+- [ ] 8.17 schema（賣低買高 call：K1,K2,premium1,premium2,days,fee,F）
+- [ ] 8.18 engine：`strategies/bear-call-spread.ts`（含 golden tests）
+- [ ] 8.19 compute glue
+- [ ] 8.20 page UI（含 chart/metrics/errors/persistence）
+
+### Bear Put Spread
+- [ ] 8.21 schema（買高賣低 put：K1,K2,premium1,premium2,days,fee,F）
+- [ ] 8.22 engine：`strategies/bear-put-spread.ts`（含 golden tests）
+- [ ] 8.23 compute glue
+- [ ] 8.24 page UI（含 chart/metrics/errors/persistence）
+
+### Iron Condor
+- [ ] 8.25 schema（四腳：兩 put + 兩 call，K1<K2<K3<K4，各自 premium/fee/F）
+- [ ] 8.26 engine：`strategies/iron-condor.ts`（含 golden tests）
+- [ ] 8.27 compute glue
+- [ ] 8.28 page UI（含 chart/metrics/errors/persistence）
+
 ## 9. 跨頁一致性與驗收收尾
 
 - [ ] 9.1 全站「無 console error」掃描修正（只修 bug，不重構）
