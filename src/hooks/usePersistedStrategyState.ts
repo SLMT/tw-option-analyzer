@@ -14,9 +14,13 @@ const SAVE_DEBOUNCE_MS = 1000
  * nothing has been saved yet.
  */
 export function usePersistedStrategyState<T>(strategyKey: string, defaultState: T) {
-  const [state, setStateInternal] = useState<T>(
-    () => loadStrategyState<T>(strategyKey) ?? defaultState,
-  )
+  const [state, setStateInternal] = useState<T>(() => {
+    const saved = loadStrategyState<T>(strategyKey)
+    if (saved === null) return defaultState
+    // Merge with defaults so newly-added fields are populated even when loading
+    // an older persisted state that pre-dates those fields.
+    return { ...defaultState, ...saved }
+  })
 
   // Ref tracks the latest state so the debounce timer closure always saves
   // the most recent value, even if called multiple times before the timer fires.
