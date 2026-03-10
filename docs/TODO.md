@@ -183,7 +183,7 @@
 
 ### Covered Call
 - [x] 8.9 schema（現貨/期貨部位 + short call）
-- [ ] 8.10 engine：`strategies/covered-call.ts`（含 golden tests）
+- [x] 8.10 engine：`strategies/covered-call.ts`（含 golden tests）
 - [ ] 8.11 compute glue
 - [ ] 8.12 page UI
 
