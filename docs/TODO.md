@@ -185,7 +185,7 @@
 - [x] 8.9 schema（現貨/期貨部位 + short call）
 - [x] 8.10 engine：`strategies/covered-call.ts`（含 golden tests）
 - [x] 8.11 compute glue
-- [ ] 8.12 page UI
+- [x] 8.12 page UI
 
 ### Call Calendar Spread
 - [ ] 8.13 schema（近月/遠月：不同 daysToExpiry、同 strike 或可調）
