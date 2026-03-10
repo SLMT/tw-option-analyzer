@@ -113,21 +113,6 @@ export default function CoveredCallPage() {
           />
         </div>
 
-        {/* Sub-block: 持有期貨多頭（Long Futures） */}
-        <div className="bg-slate-950 p-4 rounded-lg border border-emerald-900 mb-4">
-          <div className="flex items-center gap-2 mb-3">
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
-            <span className="text-lg font-semibold text-emerald-400">持有台指期多頭</span>
-          </div>
-          <NumberField
-            label="持倉成本（點）"
-            value={new Decimal(form.costBasis || '0')}
-            onChange={v => handleField('costBasis', v)}
-            onBlur={saveNow}
-            invalidText="請輸入正數"
-          />
-        </div>
-
         {/* Sub-block: 賣出 Call（Short Call） */}
         <div className="bg-slate-950 p-4 rounded-lg border border-rose-900 mb-4">
           <div className="flex items-center gap-2 mb-3">

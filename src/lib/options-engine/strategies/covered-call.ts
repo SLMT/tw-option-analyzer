@@ -13,10 +13,8 @@ import {
 } from '../types'
 
 export interface CoveredCallInput {
-  /** 近月台指期現價 */
+  /** 近月台指期現價（同時作為期貨持倉成本） */
   F: Decimal
-  /** 持有台指期的買入成本（持倉均價，指數點） */
-  costBasis: Decimal
   /** 賣出 Call 履約價 */
   K: Decimal
   /** 賣出 Call 市場權利金（指數點），用於反推 sigma */
@@ -50,21 +48,22 @@ export interface CoveredCallResult {
  *
  * 假設：
  * - 持有 1 口台指期多頭（Long Futures）+ 賣出 1 口 Call（Short Call）
- * - 期貨：P&L = (F_spot − costBasis) × contracts × PV − fee × contracts
+ * - 期貨持倉成本 = F（評估時以當前期貨價格作為成本基準）
+ * - 期貨：P&L = (F_spot − F) × contracts × PV − fee × contracts
  *   （期貨不計選擇權交易稅；只扣一次入場手續費）
  * - Short Call：P&L = (callPremium − callTheoretical) × contracts × PV
  *               − callPremium × contracts × PV × TAX − fee × contracts
- * - maxProfit = (K − costBasis) × contracts × PV
+ * - maxProfit = (K − F) × contracts × PV
  *               + callPremium × contracts × PV × (1−TAX) − 2 × fee × contracts
- *   （F ≥ K 時 Call 被 assign，上漲空間封頂）
- * - maxLoss = −capital（F → 0 時期貨全損）
- * - capital = costBasis × contracts × PV
+ *   （F_spot ≥ K 時 Call 被 assign，上漲空間封頂）
+ * - maxLoss = −capital（F_spot → 0 時期貨全損）
+ * - capital = F × contracts × PV
  *             − callPremium × contracts × PV × (1−TAX) + 2 × fee × contracts
- * - breakeven = costBasis − callPremium × (1−TAX) + 2 × fee / PV（解析解）
+ * - breakeven = F − callPremium × (1−TAX) + 2 × fee / PV（解析解）
  * - Greeks = 期貨（delta=1, others=0）+ Short Call（各項取負）
  */
 export function calcCoveredCall(input: CoveredCallInput): EngineResult<CoveredCallResult> {
-  const { F, costBasis, K, callPremium, daysToExpiry } = input
+  const { F, K, callPremium, daysToExpiry } = input
   const fee = input.fee ?? DEFAULT_FEE
   const contracts = input.contracts ?? 1
   const T = new Decimal(daysToExpiry).div(365)
@@ -87,9 +86,9 @@ export function calcCoveredCall(input: CoveredCallInput): EngineResult<CoveredCa
     const Td = new Decimal(days).div(365)
     const callPrice = priceBlack76({ F: spotF, K, T: Td, sigma, type: OptionType.CALL })
 
-    // Long Futures P&L（無選擇權交易稅）
+    // Long Futures P&L（無選擇權交易稅；以 F 作為持倉成本）
     const futuresPnl = spotF
-      .minus(costBasis)
+      .minus(F)
       .mul(contracts)
       .mul(TAIFEX_POINT_VALUE)
       .minus(fee.mul(contracts))
@@ -134,26 +133,26 @@ export function calcCoveredCall(input: CoveredCallInput): EngineResult<CoveredCa
   // 淨 Call 收入每點（入場收取 callPremium，扣稅）
   const netCallPremiumPerPoint = callPremium.mul(new Decimal(1).minus(TAIFEX_OPTIONS_TAX_RATE))
 
-  // maxProfit（F ≥ K，call 被 assign，期貨上漲封頂於 K）
+  // maxProfit（F_spot ≥ K，call 被 assign，期貨上漲封頂於 K）
   const maxProfit = K
-    .minus(costBasis)
+    .minus(F)
     .mul(contracts)
     .mul(TAIFEX_POINT_VALUE)
     .plus(netCallPremiumPerPoint.mul(contracts).mul(TAIFEX_POINT_VALUE))
     .minus(fee.mul(2).mul(contracts))
 
-  // capital（淨投入資本）= 期貨成本 − 淨 Call 收入 + 手續費
-  const capital = costBasis
+  // capital（淨投入資本）= 期貨現價 − 淨 Call 收入 + 手續費
+  const capital = F
     .mul(contracts)
     .mul(TAIFEX_POINT_VALUE)
     .minus(netCallPremiumPerPoint.mul(contracts).mul(TAIFEX_POINT_VALUE))
     .plus(fee.mul(2).mul(contracts))
 
-  // maxLoss = −capital（F → 0 時期貨全損）
+  // maxLoss = −capital（F_spot → 0 時期貨全損）
   const maxLoss = capital.neg()
 
-  // breakeven（解析解）= costBasis − callPremium×(1−TAX) + 2×fee/PV
-  const breakeven = costBasis
+  // breakeven（解析解）= F − callPremium×(1−TAX) + 2×fee/PV
+  const breakeven = F
     .minus(netCallPremiumPerPoint)
     .plus(fee.mul(2).div(TAIFEX_POINT_VALUE))
 

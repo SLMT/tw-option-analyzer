@@ -4,20 +4,18 @@ import { TAIFEX_OPTIONS_TAX_RATE, TAIFEX_POINT_VALUE } from '../../../config/con
 import { priceBlack76 } from '../../../lib/options-engine/pricing/black76'
 import { computeCoveredCall } from '../compute'
 
-// F=20000, costBasis=19500, K=20500, σ=0.20, T=30d, fee=50
-const F          = new Decimal(20000)
-const COST_BASIS = new Decimal(19500)
-const K          = new Decimal(20500)
-const SIGMA      = new Decimal(0.20)
-const DAYS       = 30
-const FEE        = new Decimal(50)
-const T          = new Decimal(DAYS).div(365)
+// F=20000（同時為持倉成本）, K=20500, σ=0.20, T=30d, fee=50
+const F     = new Decimal(20000)
+const K     = new Decimal(20500)
+const SIGMA = new Decimal(0.20)
+const DAYS  = 30
+const FEE   = new Decimal(50)
+const T     = new Decimal(DAYS).div(365)
 
 const marketCallPremium = priceBlack76({ F, K, T, sigma: SIGMA, type: 'CALL' })
 
 const validValues = {
   F:            F.toString(),
-  costBasis:    COST_BASIS.toString(),
   K:            K.toString(),
   callPremium:  marketCallPremium.toString(),
   daysToExpiry: String(DAYS),
@@ -37,11 +35,11 @@ describe('computeCoveredCall — success', () => {
     expect(Number(output.metrics.maxProfit)).toBeGreaterThan(0)
   })
 
-  it('maxProfit 應符合手算：(K−costBasis)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
+  it('maxProfit 應符合手算：(K−F)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
     if (!output.ok) throw new Error('expected ok')
     const PV  = TAIFEX_POINT_VALUE
     const TAX = TAIFEX_OPTIONS_TAX_RATE
-    const expected = K.minus(COST_BASIS).mul(PV)
+    const expected = K.minus(F).mul(PV)
       .plus(marketCallPremium.mul(PV).mul(new Decimal(1).minus(TAX)))
       .minus(FEE.mul(2))
     expect(Number(output.metrics.maxProfit)).toBeCloseTo(expected.toNumber(), 0)
@@ -57,9 +55,9 @@ describe('computeCoveredCall — success', () => {
     expect(Number(output.metrics.maxLoss)).toBeCloseTo(-Number(output.metrics.capital), 0)
   })
 
-  it('breakeven 低於 costBasis', () => {
+  it('breakeven 低於 F', () => {
     if (!output.ok) throw new Error('expected ok')
-    expect(Number(output.metrics.breakeven)).toBeLessThan(COST_BASIS.toNumber())
+    expect(Number(output.metrics.breakeven)).toBeLessThan(F.toNumber())
   })
 
   it('inferredIV 應為百分比字串', () => {

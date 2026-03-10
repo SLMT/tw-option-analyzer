@@ -11,7 +11,7 @@ describe('COVERED_CALL_DEFAULTS', () => {
   })
 
   it('預設值欄位應全部存在且為字串', () => {
-    const keys = ['F', 'costBasis', 'K', 'callPremium', 'daysToExpiry', 'fee', 'contracts'] as const
+    const keys = ['F', 'K', 'callPremium', 'daysToExpiry', 'fee', 'contracts'] as const
     for (const key of keys) {
       expect(typeof COVERED_CALL_DEFAULTS[key]).toBe('string')
     }
@@ -22,7 +22,6 @@ describe('validateCoveredCallForm', () => {
   it('有效輸入應回傳空錯誤物件', () => {
     const errors = validateCoveredCallForm({
       F: '33285',
-      costBasis: '33000',
       K: '33500',
       callPremium: '300',
       daysToExpiry: '30',
@@ -45,16 +44,6 @@ describe('validateCoveredCallForm', () => {
   it('F 為非數字時應回傳錯誤', () => {
     const errors = validateCoveredCallForm({ ...COVERED_CALL_DEFAULTS, F: 'abc' })
     expect(errors.F).toBeDefined()
-  })
-
-  it('costBasis 為 0 時應回傳錯誤', () => {
-    const errors = validateCoveredCallForm({ ...COVERED_CALL_DEFAULTS, costBasis: '0' })
-    expect(errors.costBasis).toBeDefined()
-  })
-
-  it('costBasis 為負數時應回傳錯誤', () => {
-    const errors = validateCoveredCallForm({ ...COVERED_CALL_DEFAULTS, costBasis: '-100' })
-    expect(errors.costBasis).toBeDefined()
   })
 
   it('K 為 0 時應回傳錯誤', () => {
@@ -120,7 +109,6 @@ describe('validateCoveredCallForm', () => {
   it('多欄位同時錯誤應分別回傳對應錯誤', () => {
     const errors = validateCoveredCallForm({
       F: '0',
-      costBasis: '-100',
       K: '0',
       callPremium: 'abc',
       daysToExpiry: '-5',
@@ -128,7 +116,6 @@ describe('validateCoveredCallForm', () => {
       contracts: '0',
     })
     expect(errors.F).toBeDefined()
-    expect(errors.costBasis).toBeDefined()
     expect(errors.K).toBeDefined()
     expect(errors.callPremium).toBeDefined()
     expect(errors.daysToExpiry).toBeDefined()

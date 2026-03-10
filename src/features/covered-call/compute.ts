@@ -49,15 +49,14 @@ export function computeCoveredCall(
   values: CoveredCallFormValues,
   currentDays?: number,
 ): CoveredCallComputeOutput {
-  const F          = toDecimal(values.F)
-  const costBasis  = toDecimal(values.costBasis)
-  const K          = toDecimal(values.K)
+  const F           = toDecimal(values.F)
+  const K           = toDecimal(values.K)
   const callPremium = toDecimal(values.callPremium)
   const daysToExpiry = Number(values.daysToExpiry)
-  const fee        = toDecimal(values.fee)
+  const fee         = toDecimal(values.fee)
 
   const result = calcCoveredCall({
-    F, costBasis, K, callPremium, daysToExpiry, fee,
+    F, K, callPremium, daysToExpiry, fee,
     contracts: Number(values.contracts),
     currentDays,
   })

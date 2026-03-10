@@ -2,12 +2,11 @@
  *
  * 策略：持有近月台指期多頭部位（long futures），同時賣出 Call 選擇權（short call），
  * 以收取的權利金降低持有成本或增加收益。
+ * F 同時作為當前期貨價格與持倉成本基準。
  */
 export interface CoveredCallFormValues {
-  /** 近月台指期現價 */
+  /** 近月台指期現價（同時作為期貨持倉成本） */
   F: string
-  /** 持有台指期的買入成本（持倉均價，指數點） */
-  costBasis: string
   /** 賣出 Call 履約價 */
   K: string
   /** 賣出 Call 市場權利金（指數點） */
@@ -23,7 +22,6 @@ export interface CoveredCallFormValues {
 /** 表單預設值 */
 export const COVERED_CALL_DEFAULTS: CoveredCallFormValues = {
   F: '33285',
-  costBasis: '33000',
   K: '33500',
   callPremium: '300',
   daysToExpiry: '30',
@@ -33,7 +31,6 @@ export const COVERED_CALL_DEFAULTS: CoveredCallFormValues = {
 
 export interface CoveredCallValidationErrors {
   F?: string
-  costBasis?: string
   K?: string
   callPremium?: string
   daysToExpiry?: string
@@ -50,11 +47,6 @@ export function validateCoveredCallForm(
   const F = Number(values.F)
   if (!values.F || isNaN(F) || F <= 0) {
     errors.F = '近月期貨價格須為正數'
-  }
-
-  const costBasis = Number(values.costBasis)
-  if (!values.costBasis || isNaN(costBasis) || costBasis <= 0) {
-    errors.costBasis = '持倉成本須為正數'
   }
 
   const K = Number(values.K)

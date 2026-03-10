@@ -6,18 +6,17 @@ import { calcCoveredCall } from '../strategies/covered-call'
 
 // ──────────────────────────────────────────────────────────────────────────────
 // 共用測試參數
-// F=20000, costBasis=19500, K=20500, σ=0.20, T=30d, fee=50, contracts=1
+// F=20000（同時為持倉成本）, K=20500, σ=0.20, T=30d, fee=50, contracts=1
 // ──────────────────────────────────────────────────────────────────────────────
 
-const F          = new Decimal(20000)
-const COST_BASIS = new Decimal(19500)
-const K          = new Decimal(20500)
-const SIGMA      = new Decimal(0.20)
-const DAYS       = 30
-const FEE        = new Decimal(50)
-const PV         = TAIFEX_POINT_VALUE.toNumber()
-const TAX        = TAIFEX_OPTIONS_TAX_RATE.toNumber()
-const T          = new Decimal(DAYS).div(365)
+const F     = new Decimal(20000)
+const K     = new Decimal(20500)
+const SIGMA = new Decimal(0.20)
+const DAYS  = 30
+const FEE   = new Decimal(50)
+const PV    = TAIFEX_POINT_VALUE.toNumber()
+const TAX   = TAIFEX_OPTIONS_TAX_RATE.toNumber()
+const T     = new Decimal(DAYS).div(365)
 
 // 從 Black-76 反推 premium（保證 IV 反推能成功）
 const callPremium = priceBlack76({ F, K, T, sigma: SIGMA, type: 'CALL' })
@@ -32,37 +31,37 @@ const range = {
 // Golden Case 1：capital、maxProfit、maxLoss、breakeven（手算）
 //
 // netCallPerPoint = callPremium × (1−TAX)
-// maxProfit = (K−costBasis) × PV + netCallPerPoint × PV − 2×fee
-//           = (20500−19500)×50 + callPremium×(1−TAX)×50 − 100
-// capital   = costBasis × PV − netCallPerPoint × PV + 2×fee
-//           = 19500×50 − callPremium×(1−TAX)×50 + 100
+// maxProfit = (K−F) × PV + netCallPerPoint × PV − 2×fee
+//           = (20500−20000)×50 + callPremium×(1−TAX)×50 − 100
+// capital   = F × PV − netCallPerPoint × PV + 2×fee
+//           = 20000×50 − callPremium×(1−TAX)×50 + 100
 // maxLoss   = −capital
-// breakeven = costBasis − netCallPerPoint + 2×fee/PV
-//           = 19500 − callPremium×(1−TAX) + 2×50/50 = 19502 − callPremium×0.999
+// breakeven = F − callPremium×(1−TAX) + 2×fee/PV
+//           = 20000 − callPremium×0.999 + 2×50/50 = 20002 − callPremium×0.999
 // ──────────────────────────────────────────────────────────────────────────────
 
 describe('calcCoveredCall — Golden Case 1：入場指標（手算）', () => {
   const result = calcCoveredCall({
-    F, costBasis: COST_BASIS, K, callPremium, daysToExpiry: DAYS, fee: FEE, range,
+    F, K, callPremium, daysToExpiry: DAYS, fee: FEE, range,
   })
 
   it('IV 反推成功', () => {
     expect(result.ok).toBe(true)
   })
 
-  it('maxProfit = (K−costBasis)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
+  it('maxProfit = (K−F)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
     if (!result.ok) return
     const expected =
-      (K.toNumber() - COST_BASIS.toNumber()) * PV
+      (K.toNumber() - F.toNumber()) * PV
       + callPremium.toNumber() * (1 - TAX) * PV
       - 2 * FEE.toNumber()
     expect(result.value.metrics.maxProfit!.toNumber()).toBeCloseTo(expected, 4)
   })
 
-  it('capital = costBasis×PV − callPremium×(1−TAX)×PV + 2×fee', () => {
+  it('capital = F×PV − callPremium×(1−TAX)×PV + 2×fee', () => {
     if (!result.ok) return
     const expected =
-      COST_BASIS.toNumber() * PV
+      F.toNumber() * PV
       - callPremium.toNumber() * (1 - TAX) * PV
       + 2 * FEE.toNumber()
     expect(result.value.metrics.capital.toNumber()).toBeCloseTo(expected, 4)
@@ -84,18 +83,18 @@ describe('calcCoveredCall — Golden Case 1：入場指標（手算）', () => {
     expect(result.value.metrics.breakevens).toHaveLength(1)
   })
 
-  it('breakeven = costBasis − callPremium×(1−TAX) + 2×fee/PV（解析解）', () => {
+  it('breakeven = F − callPremium×(1−TAX) + 2×fee/PV（解析解）', () => {
     if (!result.ok) return
     const expected =
-      COST_BASIS.toNumber()
+      F.toNumber()
       - callPremium.toNumber() * (1 - TAX)
       + (2 * FEE.toNumber()) / PV
     expect(result.value.metrics.breakevens[0].toNumber()).toBeCloseTo(expected, 2)
   })
 
-  it('breakeven 低於 costBasis（收到的 premium 使盈虧平衡點下移）', () => {
+  it('breakeven 低於 F（收到的 premium 使盈虧平衡點下移）', () => {
     if (!result.ok) return
-    expect(result.value.metrics.breakevens[0].toNumber()).toBeLessThan(COST_BASIS.toNumber())
+    expect(result.value.metrics.breakevens[0].toNumber()).toBeLessThan(F.toNumber())
   })
 
   it('maxReturnRate = maxProfit / capital（正值）', () => {
@@ -110,17 +109,16 @@ describe('calcCoveredCall — Golden Case 1：入場指標（手算）', () => {
 // ──────────────────────────────────────────────────────────────────────────────
 // Golden Case 1（續）：到期 P&L 曲線手算驗證
 //
-// F > K（Call 被 assign）→ P&L = maxProfit（封頂）
-// F < K（Call OTM 到期）  → P&L = (F−costBasis)×PV + callPremium×(1−TAX)×PV − 2×fee（線性）
-// F = breakeven           → P&L ≈ 0
+// F_spot > K（Call 被 assign）→ P&L = maxProfit（封頂）
+// F_spot < K（Call OTM 到期） → P&L = (F_spot−F)×PV + callPremium×(1−TAX)×PV − 2×fee（線性）
 // ──────────────────────────────────────────────────────────────────────────────
 
 describe('calcCoveredCall — Golden Case 1（續）：到期 P&L 曲線', () => {
   const result = calcCoveredCall({
-    F, costBasis: COST_BASIS, K, callPremium, daysToExpiry: DAYS, fee: FEE, range,
+    F, K, callPremium, daysToExpiry: DAYS, fee: FEE, range,
   })
 
-  it('F=22000（Call 被 assign，F > K）→ P&L = maxProfit', () => {
+  it('F_spot=22000（Call 被 assign，F_spot > K）→ P&L = maxProfit', () => {
     if (!result.ok) return
     const { curves, metrics } = result.value
     const pt = curves.expiry.find(p => p.F.toNumber() === 22000)
@@ -128,7 +126,7 @@ describe('calcCoveredCall — Golden Case 1（續）：到期 P&L 曲線', () =>
     expect(pt!.pnl.toNumber()).toBeCloseTo(metrics.maxProfit!.toNumber(), 2)
   })
 
-  it('F=21000（Call 被 assign，F > K）→ P&L = maxProfit', () => {
+  it('F_spot=21000（Call 被 assign，F_spot > K）→ P&L = maxProfit', () => {
     if (!result.ok) return
     const { curves, metrics } = result.value
     const pt = curves.expiry.find(p => p.F.toNumber() === 21000)
@@ -136,20 +134,20 @@ describe('calcCoveredCall — Golden Case 1（續）：到期 P&L 曲線', () =>
     expect(pt!.pnl.toNumber()).toBeCloseTo(metrics.maxProfit!.toNumber(), 2)
   })
 
-  it('F=19000（Call OTM）→ P&L = (19000−costBasis)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
+  it('F_spot=19000（Call OTM）→ P&L = (19000−F)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
     if (!result.ok) return
     const { curves } = result.value
     const spotF = 19000
     const pt = curves.expiry.find(p => p.F.toNumber() === spotF)
     expect(pt).toBeDefined()
     const expected =
-      (spotF - COST_BASIS.toNumber()) * PV
+      (spotF - F.toNumber()) * PV
       + callPremium.toNumber() * (1 - TAX) * PV
       - 2 * FEE.toNumber()
     expect(pt!.pnl.toNumber()).toBeCloseTo(expected, 2)
   })
 
-  it('F=17000（Call OTM，大幅虧損）→ P&L 為大負值', () => {
+  it('F_spot=17000（Call OTM，大幅虧損）→ P&L 為大負值', () => {
     if (!result.ok) return
     const { curves } = result.value
     const pt = curves.expiry.find(p => p.F.toNumber() === 17000)
@@ -184,7 +182,7 @@ describe('calcCoveredCall — Golden Case 1（續）：到期 P&L 曲線', () =>
 
 describe('calcCoveredCall — Golden Case 2：Greeks 對照手算', () => {
   const result = calcCoveredCall({
-    F, costBasis: COST_BASIS, K, callPremium, daysToExpiry: DAYS, fee: FEE, range,
+    F, K, callPremium, daysToExpiry: DAYS, fee: FEE, range,
   })
 
   it('net delta ≈ 0.6560（tol 0.001）', () => {
@@ -217,7 +215,6 @@ describe('calcCoveredCall — 錯誤情境', () => {
     // K=18000（深度 ITM Call, F=20000），內在值 = 2000 點；premium=100 → 無解
     const result = calcCoveredCall({
       F: new Decimal(20000),
-      costBasis: COST_BASIS,
       K: new Decimal(18000),
       callPremium: new Decimal(100),
       daysToExpiry: DAYS,
