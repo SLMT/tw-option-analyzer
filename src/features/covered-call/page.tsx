@@ -19,6 +19,7 @@ import NumberField from '../../components/NumberField'
 import PnlChart from '../../components/PnlChart'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { usePersistedStrategyState } from '../../hooks/usePersistedStrategyState'
+import { TAIFEX_TX_INITIAL_MARGIN } from '../../config/constants'
 import { computeCoveredCall } from './compute'
 import {
   COVERED_CALL_DEFAULTS,
@@ -111,6 +112,12 @@ export default function CoveredCallPage() {
             onBlur={saveNow}
             invalidText="請輸入正數"
           />
+          <div className="mt-3 flex items-center justify-between text-sm">
+            <span className="text-slate-500">小台指期（MTX）原始保證金／口</span>
+            <span className="font-mono text-slate-300">
+              {TAIFEX_TX_INITIAL_MARGIN.toNumber().toLocaleString('en-US')} TWD
+            </span>
+          </div>
         </div>
 
         {/* Sub-block: 賣出 Call（Short Call） */}

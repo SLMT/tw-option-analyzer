@@ -1,6 +1,6 @@
 import Decimal from 'decimal.js'
 import { describe, expect, it } from 'vitest'
-import { TAIFEX_OPTIONS_TAX_RATE, TAIFEX_POINT_VALUE } from '../../../config/constants'
+import { TAIFEX_OPTIONS_TAX_RATE, TAIFEX_POINT_VALUE, TAIFEX_TX_INITIAL_MARGIN } from '../../../config/constants'
 import { priceBlack76 } from '../pricing/black76'
 import { calcCoveredCall } from '../strategies/covered-call'
 
@@ -33,11 +33,12 @@ const range = {
 // netCallPerPoint = callPremium × (1−TAX)
 // maxProfit = (K−F) × PV + netCallPerPoint × PV − 2×fee
 //           = (20500−20000)×50 + callPremium×(1−TAX)×50 − 100
-// capital   = F × PV − netCallPerPoint × PV + 2×fee
-//           = 20000×50 − callPremium×(1−TAX)×50 + 100
-// maxLoss   = −capital
+// capital   = INITIAL_MARGIN − netCallPerPoint × PV + 2×fee
+//           = 412000 − callPremium×(1−TAX)×50 + 100
+// maxLoss   = (−F + netCallPerPoint) × PV − 2×fee（F_spot→0 實際虧損）
+//           ≠ −capital（maxLoss 遠大於 capital 的絕對值）
 // breakeven = F − callPremium×(1−TAX) + 2×fee/PV
-//           = 20000 − callPremium×0.999 + 2×50/50 = 20002 − callPremium×0.999
+//           = 20000 − callPremium×0.999 + 2
 // ──────────────────────────────────────────────────────────────────────────────
 
 describe('calcCoveredCall — Golden Case 1：入場指標（手算）', () => {
@@ -58,10 +59,10 @@ describe('calcCoveredCall — Golden Case 1：入場指標（手算）', () => {
     expect(result.value.metrics.maxProfit!.toNumber()).toBeCloseTo(expected, 4)
   })
 
-  it('capital = F×PV − callPremium×(1−TAX)×PV + 2×fee', () => {
+  it('capital = INITIAL_MARGIN − callPremium×(1−TAX)×PV + 2×fee', () => {
     if (!result.ok) return
     const expected =
-      F.toNumber() * PV
+      TAIFEX_TX_INITIAL_MARGIN.toNumber()
       - callPremium.toNumber() * (1 - TAX) * PV
       + 2 * FEE.toNumber()
     expect(result.value.metrics.capital.toNumber()).toBeCloseTo(expected, 4)
@@ -72,10 +73,19 @@ describe('calcCoveredCall — Golden Case 1：入場指標（手算）', () => {
     expect(result.value.metrics.capital.toNumber()).toBeGreaterThan(0)
   })
 
-  it('maxLoss = −capital', () => {
+  it('maxLoss = (−F + callPremium×(1−TAX))×PV − 2×fee（F_spot→0 實際虧損）', () => {
     if (!result.ok) return
-    const { capital, maxLoss } = result.value.metrics
-    expect(maxLoss!.toNumber()).toBeCloseTo(-capital.toNumber(), 6)
+    const expected =
+      (-F.toNumber() + callPremium.toNumber() * (1 - TAX)) * PV
+      - 2 * FEE.toNumber()
+    expect(result.value.metrics.maxLoss!.toNumber()).toBeCloseTo(expected, 4)
+  })
+
+  it('maxLoss 應為大負值（遠大於 capital 的絕對值）', () => {
+    if (!result.ok) return
+    const { maxLoss, capital } = result.value.metrics
+    expect(maxLoss!.toNumber()).toBeLessThan(0)
+    expect(Math.abs(maxLoss!.toNumber())).toBeGreaterThan(capital.toNumber())
   })
 
   it('損益平衡點數量 = 1', () => {

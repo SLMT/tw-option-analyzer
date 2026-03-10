@@ -35,7 +35,7 @@ describe('computeCoveredCall — success', () => {
     expect(Number(output.metrics.maxProfit)).toBeGreaterThan(0)
   })
 
-  it('maxProfit 應符合手算：(K−F)×PV + callPremium×(1−TAX)×PV − 2×fee', () => {
+  it('maxProfit 應符合手算：(K−F)×PV + callPremium×(1−TAX)×PV − 2×fee（正值）', () => {
     if (!output.ok) throw new Error('expected ok')
     const PV  = TAIFEX_POINT_VALUE
     const TAX = TAIFEX_OPTIONS_TAX_RATE
@@ -43,6 +43,7 @@ describe('computeCoveredCall — success', () => {
       .plus(marketCallPremium.mul(PV).mul(new Decimal(1).minus(TAX)))
       .minus(FEE.mul(2))
     expect(Number(output.metrics.maxProfit)).toBeCloseTo(expected.toNumber(), 0)
+    expect(Number(output.metrics.maxProfit)).toBeGreaterThan(0)
   })
 
   it('capital 應為正數', () => {
@@ -50,9 +51,10 @@ describe('computeCoveredCall — success', () => {
     expect(Number(output.metrics.capital)).toBeGreaterThan(0)
   })
 
-  it('maxLoss 應等於 capital 的負值', () => {
+  it('maxLoss 應為負數且絕對值大於 capital', () => {
     if (!output.ok) throw new Error('expected ok')
-    expect(Number(output.metrics.maxLoss)).toBeCloseTo(-Number(output.metrics.capital), 0)
+    expect(Number(output.metrics.maxLoss)).toBeLessThan(0)
+    expect(Math.abs(Number(output.metrics.maxLoss))).toBeGreaterThan(Number(output.metrics.capital))
   })
 
   it('breakeven 低於 F', () => {

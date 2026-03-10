@@ -1,5 +1,5 @@
 import Decimal from 'decimal.js'
-import { DEFAULT_FEE, TAIFEX_OPTIONS_TAX_RATE, TAIFEX_POINT_VALUE } from '../../../config/constants'
+import { DEFAULT_FEE, TAIFEX_OPTIONS_TAX_RATE, TAIFEX_POINT_VALUE, TAIFEX_TX_INITIAL_MARGIN } from '../../../config/constants'
 import { err, ok, type EngineResult } from '../errors'
 import { greeksBlack76 } from '../greeks/black76'
 import { priceBlack76 } from '../pricing/black76'
@@ -56,9 +56,11 @@ export interface CoveredCallResult {
  * - maxProfit = (K − F) × contracts × PV
  *               + callPremium × contracts × PV × (1−TAX) − 2 × fee × contracts
  *   （F_spot ≥ K 時 Call 被 assign，上漲空間封頂）
- * - maxLoss = −capital（F_spot → 0 時期貨全損）
- * - capital = F × contracts × PV
+ * - capital = TAIFEX_TX_INITIAL_MARGIN × contracts
  *             − callPremium × contracts × PV × (1−TAX) + 2 × fee × contracts
+ *   （以小台指期 MTX 原始保證金為基準；MTX 每點 50 TWD，與選擇權相同）
+ * - maxLoss = (−F + callPremium × (1−TAX)) × contracts × PV − 2 × fee × contracts
+ *   （F_spot → 0 時期貨全損；maxLoss ≠ −capital）
  * - breakeven = F − callPremium × (1−TAX) + 2 × fee / PV（解析解）
  * - Greeks = 期貨（delta=1, others=0）+ Short Call（各項取負）
  */
@@ -141,15 +143,18 @@ export function calcCoveredCall(input: CoveredCallInput): EngineResult<CoveredCa
     .plus(netCallPremiumPerPoint.mul(contracts).mul(TAIFEX_POINT_VALUE))
     .minus(fee.mul(2).mul(contracts))
 
-  // capital（淨投入資本）= 期貨現價 − 淨 Call 收入 + 手續費
-  const capital = F
+  // capital（所需資本）= 台指期原始保證金 − 淨 Call 收入 + 手續費
+  const capital = TAIFEX_TX_INITIAL_MARGIN
     .mul(contracts)
-    .mul(TAIFEX_POINT_VALUE)
     .minus(netCallPremiumPerPoint.mul(contracts).mul(TAIFEX_POINT_VALUE))
     .plus(fee.mul(2).mul(contracts))
 
-  // maxLoss = −capital（F_spot → 0 時期貨全損）
-  const maxLoss = capital.neg()
+  // maxLoss（F_spot → 0 時的實際最大虧損，與 capital 不同）
+  const maxLoss = F.neg()
+    .plus(netCallPremiumPerPoint)
+    .mul(contracts)
+    .mul(TAIFEX_POINT_VALUE)
+    .minus(fee.mul(2).mul(contracts))
 
   // breakeven（解析解）= F − callPremium×(1−TAX) + 2×fee/PV
   const breakeven = F
