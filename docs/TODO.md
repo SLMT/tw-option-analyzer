@@ -189,7 +189,7 @@
 
 ### Call Calendar Spread
 - [x] 8.13 schema（近月/遠月：不同 daysToExpiry、同 strike 或可調）
-- [ ] 8.14 engine：`strategies/call-calendar-spread.ts`（含 golden tests）
+- [x] 8.14 engine：`strategies/call-calendar-spread.ts`（含 golden tests）
 - [ ] 8.15 compute glue
 - [ ] 8.16 page UI
 
