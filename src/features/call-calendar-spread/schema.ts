@@ -3,12 +3,12 @@
  * 策略：賣出近月 Call（short near-month call）、買入遠月 Call（long far-month call），
  * 同一履約價（或可分別設定），以收取時間價值差為目標。
  * 淨成本（net debit）= farPremium − nearPremium（遠月通常較貴）。
+ *
+ * 此策略不持有期貨部位；F 僅作為 Black-76 定價的底層參考價格（近月台指期現價）。
  */
 export interface CallCalendarSpreadFormValues {
-  /** 近月台指期現價（用於近月選擇權定價） */
-  F_near: string
-  /** 遠月台指期現價（用於遠月選擇權定價） */
-  F_far: string
+  /** 近月台指期現價（作為兩腿 Black-76 定價的共同參考價格） */
+  F: string
   /** 近月 Call 履約價 */
   K_near: string
   /** 遠月 Call 履約價 */
@@ -29,8 +29,7 @@ export interface CallCalendarSpreadFormValues {
 
 /** 表單預設值 */
 export const CALL_CALENDAR_SPREAD_DEFAULTS: CallCalendarSpreadFormValues = {
-  F_near: '33285',
-  F_far: '33350',
+  F: '33285',
   K_near: '33500',
   K_far: '33500',
   nearPremium: '250',
@@ -42,8 +41,7 @@ export const CALL_CALENDAR_SPREAD_DEFAULTS: CallCalendarSpreadFormValues = {
 }
 
 export interface CallCalendarSpreadValidationErrors {
-  F_near?: string
-  F_far?: string
+  F?: string
   K_near?: string
   K_far?: string
   nearPremium?: string
@@ -60,14 +58,9 @@ export function validateCallCalendarSpreadForm(
 ): CallCalendarSpreadValidationErrors {
   const errors: CallCalendarSpreadValidationErrors = {}
 
-  const fNear = Number(values.F_near)
-  if (!values.F_near || isNaN(fNear) || fNear <= 0) {
-    errors.F_near = '近月期貨價格須為正數'
-  }
-
-  const fFar = Number(values.F_far)
-  if (!values.F_far || isNaN(fFar) || fFar <= 0) {
-    errors.F_far = '遠月期貨價格須為正數'
+  const f = Number(values.F)
+  if (!values.F || isNaN(f) || f <= 0) {
+    errors.F = '台指期價格須為正數'
   }
 
   const kNear = Number(values.K_near)

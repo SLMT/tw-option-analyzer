@@ -7,7 +7,7 @@ import { calcCallCalendarSpread } from '../strategies/call-calendar-spread'
 // ──────────────────────────────────────────────────────────────────────────────
 // 共用測試參數
 //
-// F_near = F_far = 20000（ATM，同一期貨底價方便手算）
+// F = 20000（近月台指期，作為兩腿共同定價參考；此策略不持有期貨部位）
 // K_near = K_far = 20000（同履約價 ATM Calendar Spread）
 // σ_near = 0.20，σ_far = 0.22（遠月 IV 略高）
 // nearDaysToExpiry = 30，farDaysToExpiry = 60（spreadDays = 30）
@@ -49,7 +49,7 @@ const range = {
 
 describe('calcCallCalendarSpread — Golden Case 1：入場指標', () => {
   const result = calcCallCalendarSpread({
-    F_near: F, F_far: F, K_near: K, K_far: K,
+    F, K_near: K, K_far: K,
     nearPremium, farPremium,
     nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
     fee: FEE, range,
@@ -127,7 +127,7 @@ describe('calcCallCalendarSpread — Golden Case 1：入場指標', () => {
 
 describe('calcCallCalendarSpread — Golden Case 1（續）：到期 P&L 曲線', () => {
   const result = calcCallCalendarSpread({
-    F_near: F, F_far: F, K_near: K, K_far: K,
+    F, K_near: K, K_far: K,
     nearPremium, farPremium,
     nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
     fee: FEE, range,
@@ -218,7 +218,7 @@ describe('calcCallCalendarSpread — Golden Case 1（續）：到期 P&L 曲線'
 //
 // 因 ATM Call：phi(d1≈0) ≈ 0.3989
 // gammaNear ≈ 0.3989 / (20000×0.20×0.2867) ≈ 3.477e−4
-// gammaFar  ≈ 0.3989 / (20000×0.22×0.4053) ≈ 2.232e−4（σ_far=0.22 使用 F_far=F=20000）
+// gammaFar  ≈ 0.3989 / (20000×0.22×0.4053) ≈ 2.232e−4（σ_far=0.22，F=20000）
 // netGamma ≈ 2.232e−4 − 3.477e−4 ≈ −1.245e−4（tol 0.0001）
 //
 // vegaNear ≈ 20000×0.3989×0.2867 ≈ 2287（指數點單位）
@@ -232,7 +232,7 @@ describe('calcCallCalendarSpread — Golden Case 1（續）：到期 P&L 曲線'
 
 describe('calcCallCalendarSpread — Golden Case 2：Greeks 對照手算', () => {
   const result = calcCallCalendarSpread({
-    F_near: F, F_far: F, K_near: K, K_far: K,
+    F, K_near: K, K_far: K,
     nearPremium, farPremium,
     nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
     fee: FEE, range,
@@ -277,8 +277,7 @@ describe('calcCallCalendarSpread — 錯誤情境', () => {
   it('nearPremium 低於內在價值 → IMPLIED_VOL_NOT_FOUND', () => {
     // K_near=18000（深度 ITM，內在值=2000），premium=100 → 無解
     const result = calcCallCalendarSpread({
-      F_near: F, F_far: F,
-      K_near: new Decimal(18000), K_far: K,
+      F, K_near: new Decimal(18000), K_far: K,
       nearPremium: new Decimal(100), farPremium,
       nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
       fee: FEE,
@@ -290,8 +289,7 @@ describe('calcCallCalendarSpread — 錯誤情境', () => {
   it('farPremium 低於內在價值 → IMPLIED_VOL_NOT_FOUND', () => {
     // K_far=18000（深度 ITM），premium=100 → 無解
     const result = calcCallCalendarSpread({
-      F_near: F, F_far: F,
-      K_near: K, K_far: new Decimal(18000),
+      F, K_near: K, K_far: new Decimal(18000),
       nearPremium, farPremium: new Decimal(100),
       nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
       fee: FEE,
@@ -307,7 +305,7 @@ describe('calcCallCalendarSpread — 錯誤情境', () => {
 
 describe('calcCallCalendarSpread — 結構性驗證', () => {
   const result = calcCallCalendarSpread({
-    F_near: F, F_far: F, K_near: K, K_far: K,
+    F, K_near: K, K_far: K,
     nearPremium, farPremium,
     nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
     fee: FEE, range,
@@ -337,7 +335,7 @@ describe('calcCallCalendarSpread — 結構性驗證', () => {
 
   it('使用 currentDays=0 的 current 曲線應等於 expiry 曲線', () => {
     const r2 = calcCallCalendarSpread({
-      F_near: F, F_far: F, K_near: K, K_far: K,
+      F, K_near: K, K_far: K,
       nearPremium, farPremium,
       nearDaysToExpiry: NEAR_DAYS, farDaysToExpiry: FAR_DAYS,
       fee: FEE, range, currentDays: 0,

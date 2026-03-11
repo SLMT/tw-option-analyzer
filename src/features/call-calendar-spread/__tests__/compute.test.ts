@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { priceBlack76 } from '../../../lib/options-engine/pricing/black76'
 import { computeCallCalendarSpread } from '../compute'
 
-// F_near = F_far = 20000（ATM，同一底價方便手算）
+// F = 20000（近月台指期，兩腿共同定價參考）
 // K_near = K_far = 20000（ATM Calendar Spread）
 // σ_near = 0.20，σ_far = 0.22
 // nearDaysToExpiry = 30，farDaysToExpiry = 60，fee = 50
@@ -17,8 +17,7 @@ const nearPremium = priceBlack76({ F, K, T: tNear, sigma: new Decimal(0.20), typ
 const farPremium  = priceBlack76({ F, K, T: tFar,  sigma: new Decimal(0.22), type: 'CALL' })
 
 const validValues = {
-  F_near:           F.toString(),
-  F_far:            F.toString(),
+  F:                F.toString(),
   K_near:           K.toString(),
   K_far:            K.toString(),
   nearPremium:      nearPremium.toString(),

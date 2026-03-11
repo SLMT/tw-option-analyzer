@@ -57,8 +57,7 @@ export function computeCallCalendarSpread(
   values: CallCalendarSpreadFormValues,
   currentDays?: number,
 ): CallCalendarSpreadComputeOutput {
-  const fNear         = toDecimal(values.F_near)
-  const fFar          = toDecimal(values.F_far)
+  const F             = toDecimal(values.F)
   const kNear         = toDecimal(values.K_near)
   const kFar          = toDecimal(values.K_far)
   const nearPremium   = toDecimal(values.nearPremium)
@@ -69,8 +68,7 @@ export function computeCallCalendarSpread(
   const contracts     = Number(values.contracts)
 
   const result = calcCallCalendarSpread({
-    F_near: fNear, F_far: fFar,
-    K_near: kNear, K_far: kFar,
+    F, K_near: kNear, K_far: kFar,
     nearPremium, farPremium,
     nearDaysToExpiry, farDaysToExpiry,
     fee, contracts, currentDays,

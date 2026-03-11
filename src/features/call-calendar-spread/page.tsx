@@ -101,6 +101,21 @@ export default function CallCalendarSpreadPage() {
           <h2 className="text-xl font-semibold text-emerald-400">Call Calendar Spread</h2>
         </div>
 
+        {/* Sub-block: 市場資料 */}
+        <div className="bg-slate-950 p-4 rounded-lg border border-slate-800 mb-4">
+          <div className="flex items-center gap-2 mb-3">
+            <Globe className="w-4 h-4 text-slate-400" />
+            <span className="text-lg font-semibold text-slate-400">市場資料</span>
+          </div>
+          <NumberField
+            label="近月台指期（F）"
+            value={new Decimal(form.F || '0')}
+            onChange={v => handleField('F', v)}
+            onBlur={saveNow}
+            invalidText="請輸入正數"
+          />
+        </div>
+
         {/* Sub-block: 近月賣出 Call（Short Near-Month Call） */}
         <div className="bg-slate-950 p-4 rounded-lg border border-rose-900 mb-4">
           <div className="flex items-center gap-2 mb-3">
@@ -108,13 +123,6 @@ export default function CallCalendarSpreadPage() {
             <span className="text-lg font-semibold text-rose-400">近月賣出 Call（Short）</span>
           </div>
           <div className="space-y-3">
-            <NumberField
-              label="近月台指期（F_near）"
-              value={new Decimal(form.F_near || '0')}
-              onChange={v => handleField('F_near', v)}
-              onBlur={saveNow}
-              invalidText="請輸入正數"
-            />
             <NumberField
               label="履約價（K_near）"
               value={new Decimal(form.K_near || '0')}
@@ -153,13 +161,6 @@ export default function CallCalendarSpreadPage() {
           </div>
           <div className="space-y-3">
             <NumberField
-              label="遠月台指期（F_far）"
-              value={new Decimal(form.F_far || '0')}
-              onChange={v => handleField('F_far', v)}
-              onBlur={saveNow}
-              invalidText="請輸入正數"
-            />
-            <NumberField
               label="履約價（K_far）"
               value={new Decimal(form.K_far || '0')}
               onChange={v => handleField('K_far', v)}
@@ -191,10 +192,6 @@ export default function CallCalendarSpreadPage() {
 
         {/* Sub-block: 共用參數 */}
         <div className="bg-slate-950 p-4 rounded-lg border border-slate-800">
-          <div className="flex items-center gap-2 mb-3">
-            <Globe className="w-4 h-4 text-slate-400" />
-            <span className="text-lg font-semibold text-slate-400">共用參數</span>
-          </div>
           <div className="space-y-3">
             <NumberField
               label="單向手續費（TWD/口）"
@@ -276,7 +273,7 @@ export default function CallCalendarSpreadPage() {
         {curves && (
           <PnlChart
             curves={curves}
-            currentF={Number(form.F_near)}
+            currentF={Number(form.F)}
             breakevens={breakevensForChart.length > 0 ? breakevensForChart : undefined}
             daysToExpiry={currentDays}
             maxDaysToExpiry={Number(form.nearDaysToExpiry)}
