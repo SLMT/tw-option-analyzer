@@ -115,7 +115,7 @@ export default function CoveredCallPage() {
           <div className="mt-3 flex items-center justify-between text-sm">
             <span className="text-slate-500">小台指期（MTX）原始保證金／口</span>
             <span className="font-mono text-slate-300">
-              {TAIFEX_TX_INITIAL_MARGIN.toNumber().toLocaleString('en-US')} TWD
+              {fmtNum(TAIFEX_TX_INITIAL_MARGIN.toFixed())} TWD
             </span>
           </div>
         </div>
