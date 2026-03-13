@@ -200,4 +200,9 @@
 - [x] 9.3 統一數值顯示格式（所有頁面使用 fmt2/round2）
 - [x] 9.4 手動驗收
 - [x] 9.5 設定 GitHub Action 的 CI 流程
-- [ ] 9.6 設定 GitHub Pages 部署 workflow
+- [x] 9.6 設定 GitHub Pages 相關頁面與路由
+  - 設定 Vite base path（`/tw-option-analyzer/`）
+  - 加入 404 Not Found 頁面（在 AppShell 框架內）
+  - Router 加入 catch-all `*` 路由
+  - 加入 `public/404.html` SPA redirect（GitHub Pages 直連支援）
+- [ ] 9.7 設定 GitHub Pages 部署 workflow（release branch）

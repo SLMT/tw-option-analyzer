@@ -10,6 +10,15 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Restore path encoded by public/404.html for GitHub Pages SPA routing -->
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search).get('p')
+        if (p) {
+          window.history.replaceState(null, '', '/' + decodeURIComponent(p))
+        }
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
