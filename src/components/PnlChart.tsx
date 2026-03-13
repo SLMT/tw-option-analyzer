@@ -90,8 +90,8 @@ export default function PnlChart({
 
   const visibleData = data.filter(d => d.f >= xDomain[0] && d.f <= xDomain[1])
   const allPnl = (visibleData.length > 0 ? visibleData : data).flatMap(d => [d.current, d.expiry])
-  const minPnl = Math.min(...allPnl)
-  const maxPnl = Math.max(...allPnl)
+  const minPnl = allPnl.length > 0 ? Math.min(...allPnl) : 0
+  const maxPnl = allPnl.length > 0 ? Math.max(...allPnl) : 0
   const yPad = Math.max(Math.abs(maxPnl - minPnl) * 0.1, 1)
   const yMin = Math.floor(minPnl - yPad)
   const yMax = Math.ceil(maxPnl + yPad)
