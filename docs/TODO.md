@@ -198,6 +198,6 @@
 - [x] 9.1 掃描全站確認無潛在 bug，並修復找到的問題
 - [x] 9.2 ESLint boundary rule：禁止 features 互相 import（若尚未做）
 - [x] 9.3 統一數值顯示格式（所有頁面使用 fmt2/round2）
-- [ ] 9.4 手動驗收清單寫進 `docs/validation.md`（對齊設計文件）
+- [x] 9.4 手動驗收
 - [ ] 9.5 GitHub Pages 部署 workflow（release branch build & deploy）
   - 驗收：Actions 可跑；artifact 可產出（不必現在就上線也行）
