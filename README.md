@@ -1,5 +1,7 @@
 # 台灣選擇權分析器
 
+[![CI](https://github.com/SLMT/tw-option-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/SLMT/tw-option-analyzer/actions/workflows/ci.yml)
+
 針對台灣加權指數選擇權的策略分析網站。使用者可輸入當下市場參數，即時查看各種選擇權策略的 P&L 圖、所需資本、最大獲利／損失、損益平衡點與風險係數（Greeks）。
 
 純前端架構，無後端、無帳號系統，所有計算在瀏覽器中執行。
@@ -13,15 +15,15 @@
 
 ## Tech Stack
 
-| 項目 | 技術 |
-|------|------|
-| 框架 | React + TypeScript |
-| 建置工具 | Vite |
-| UI 元件庫 | MUI (Material UI) |
-| 數值計算 | decimal.js |
-| 定價模型 | Black-76 |
-| 測試 | Vitest + Testing Library |
-| 部署 | GitHub Pages |
+| 項目      | 技術                     |
+| --------- | ------------------------ |
+| 框架      | React + TypeScript       |
+| 建置工具  | Vite                     |
+| UI 元件庫 | MUI (Material UI)        |
+| 數值計算  | decimal.js               |
+| 定價模型  | Black-76                 |
+| 測試      | Vitest + Testing Library |
+| 部署      | GitHub Pages             |
 
 ## 執行指令
 
