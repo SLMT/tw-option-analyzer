@@ -205,4 +205,4 @@
   - 加入 404 Not Found 頁面（在 AppShell 框架內）
   - Router 加入 catch-all `*` 路由
   - 加入 `public/404.html` SPA redirect（GitHub Pages 直連支援）
-- [ ] 9.7 設定 GitHub Pages 部署 workflow（release branch）
+- [x] 9.7 設定 GitHub Pages 部署 workflow（release branch）

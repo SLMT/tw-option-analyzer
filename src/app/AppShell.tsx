@@ -1,4 +1,4 @@
-import { TrendingUp } from 'lucide-react'
+import { Github, Info, TrendingUp } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { STRATEGIES } from '../config/strategies'
 
@@ -36,6 +36,31 @@ export default function AppShell() {
                 )
               })}
             </nav>
+
+            <div className="ml-auto flex items-center gap-1">
+              <Link
+                to="/about"
+                className={[
+                  'flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors',
+                  pathname === '/about'
+                    ? 'text-emerald-400'
+                    : 'text-slate-400 hover:text-white',
+                ].join(' ')}
+                aria-label="關於"
+              >
+                <Info className="w-4 h-4" />
+                <span className="hidden sm:inline">關於</span>
+              </Link>
+              <a
+                href="https://github.com/SLMT/tw-option-analyzer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-colors"
+              >
+                <Github className="w-4 h-4" />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
+            </div>
           </div>
         </div>
       </header>
