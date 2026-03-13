@@ -199,5 +199,5 @@
 - [x] 9.2 ESLint boundary rule：禁止 features 互相 import（若尚未做）
 - [x] 9.3 統一數值顯示格式（所有頁面使用 fmt2/round2）
 - [x] 9.4 手動驗收
-- [ ] 9.5 GitHub Pages 部署 workflow（release branch build & deploy）
-  - 驗收：Actions 可跑；artifact 可產出（不必現在就上線也行）
+- [ ] 9.5 設定 GitHub Action 的 CI 流程
+- [ ] 9.6 設定 GitHub Pages 部署 workflow
