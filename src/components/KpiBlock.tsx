@@ -23,11 +23,11 @@ export default function KpiBlock({ label, value, unit, icon, semantic }: KpiBloc
     <div className="bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-lg">
       <div className="flex items-center gap-2 mb-2">
         <Icon className={`w-3.5 h-3.5 ${colorClass}`} />
-        <span className={`text-base font-bold uppercase tracking-widest ${colorClass}`}>
+        <span className={`text-xs sm:text-sm font-bold uppercase tracking-widest ${colorClass}`}>
           {label}
         </span>
       </div>
-      <div className="text-xl font-bold text-white font-mono">{value}</div>
+      <div className="text-lg sm:text-xl font-bold text-white font-mono">{value}</div>
       {unit && (
         <div className="text-sm font-medium text-slate-500 mt-0.5">{unit}</div>
       )}

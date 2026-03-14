@@ -85,10 +85,10 @@ export default function LongCallPage() {
   const breakeven = metrics ? Number(metrics.breakeven) : undefined
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8">
 
       {/* ── Left Input Panel ─────────────────────────────── */}
-      <div className="lg:col-span-4 bg-slate-900 p-6 rounded-xl border border-slate-700 shadow-lg">
+      <div className="lg:col-span-4 bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-700 shadow-lg">
         <div className="flex items-center gap-2 mb-5">
           <TrendingUp className="w-5 h-5 text-emerald-400" />
           <h2 className="text-xl font-semibold text-emerald-400">Long Call</h2>
@@ -221,7 +221,7 @@ export default function LongCallPage() {
 
         {/* Greeks Panel */}
         {metrics && (
-          <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+          <div className="bg-slate-800 p-4 sm:p-6 rounded-xl border border-slate-700 shadow-xl">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-white" />
