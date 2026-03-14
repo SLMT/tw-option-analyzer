@@ -20,7 +20,7 @@ export default function AboutPage() {
           輸入市場參數後，即可即時查看損益圖表、所需資本、最大獲利／損失、損益平衡點與希臘字母。
         </p>
 
-        <div className="border-t border-slate-700 pt-4 grid grid-cols-2 gap-3 text-sm">
+        <div className="border-t border-slate-700 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div>
             <div className="text-slate-500 mb-1">定價模型</div>
             <div className="text-slate-200 font-mono">Black-76</div>

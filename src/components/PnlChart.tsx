@@ -101,10 +101,10 @@ export default function PnlChart({
   const showDaysSlider = maxDaysToExpiry !== undefined
 
   return (
-    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg min-h-[500px] flex flex-col">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-white">P&L 分析</h3>
-        <div className="flex items-center gap-6">
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg min-h-[300px] sm:min-h-[460px] flex flex-col">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
+        <h3 className="text-lg font-semibold text-white text-center sm:text-left">P&L 分析</h3>
+        <div className="flex flex-wrap justify-center sm:justify-end items-center gap-3">
           {showDaysSlider && (
             <label className="flex items-center gap-2 text-xs text-slate-400">
               <Clock className="w-3.5 h-3.5 text-emerald-400" />
@@ -122,7 +122,7 @@ export default function PnlChart({
                   setSliderDays(v)
                   onDaysChange?.(v)
                 }}
-                className="w-28 accent-emerald-500"
+                className="w-36 sm:w-28 accent-emerald-500"
                 aria-label="距到期剩餘日"
               />
             </label>
@@ -138,7 +138,7 @@ export default function PnlChart({
               step={1}
               value={rangePct}
               onChange={e => setRangePct(Number(e.target.value))}
-              className="w-28 accent-indigo-500"
+              className="w-36 sm:w-28 accent-indigo-500"
               aria-label="X 軸範圍"
             />
           </label>
@@ -162,7 +162,7 @@ export default function PnlChart({
               tickFormatter={fmtNumber}
               label={{ value: 'P&L (TWD)', angle: -90, position: 'insideLeft', offset: 8, fill: '#64748b', fontSize: 11 }}
               tick={{ fontSize: 11, fill: '#64748b' }}
-              width={72}
+              width={60}
               domain={[yMin, yMax]}
             />
             <Tooltip content={<ChartTooltip />} />
